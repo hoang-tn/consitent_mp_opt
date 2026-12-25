@@ -1,0 +1,53 @@
+# Continuous multi-period SOCP. See docs/formulation.md.
+# One stage template (matrices, cones, box) is drawn once from the seed. Each instance draws T, x_0, q, and right-hand sides.
+family: multiperiod
+variant: tiny_socp_longer
+# Per-instance horizon, drawn uniformly from T_min..T_max.
+T: [13, 20]
+stage:
+  n_free: 1
+  n_nonneg: 5
+  soc_dims: [3]     # [] gives a QP
+rows:
+  m_loc: 2          # A x_t <= b_t
+  m_cpl: 2          # C x_{t-1} + D x_t <= e_t
+  m_eq: 2           # E x_{t-1} + F x_t = f_t
+  m_glob: 1         # sum_t G x_t <= g, 0 turns it off
+bounds:
+  l: -5.0
+  u: 5.0
+# Inequality slack sigma ~ U[low, high] per row, added to the reference point's rows.
+slack:
+  low: 0.0
+  high: 1.0
+# int(n_s * m * a_density) must be at least max(n_s, 2 * m) for every row block.
+a_density: 1.0
+a_values:
+  dist: uniform
+  low: -10.0
+  high: 10.0
+cost:
+  p_density: 0.5
+  p_cond: 20.0
+  # ||S||_2 = s_strength * lambda_min(Q) / 2, so P is PSD for every T when < 1.
+  s_strength: 0.4
+  s_density: 0.5
+  obj_scale: 1.0
+  p_values:
+    dist: uniform
+    low: -1.0
+    high: 1.0
+  # Mixed signs so a nonnegative coordinate is not always cheapest at 0.
+  q_values:
+    dist: uniform
+    low: -1.0
+    high: 1.0
+  # Per-instance cost: q_t = q_bar + obj_scale * delta_t. null keeps q_t = q_bar.
+  q_spread:
+    dist: normal
+    loc: 0.0
+    scale: 0.25
+# Reference point: SOC tails ~ U[-tail_scale, tail_scale], head = ||tail|| + U[margin].
+ref:
+  tail_scale: 0.5
+  soc_margin: [0.05, 1.0]

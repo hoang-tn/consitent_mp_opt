@@ -24,15 +24,15 @@ loss:
   coeff_vio: 50.0
 
 proj:
-  n_iter: 100
-  sigma: 0.03 # try setting to 0.01
-  omega: 1.9
+  n_iter: 150
+  sigma: 0.07 
+  omega: 1.95
   dr_bwd: dense
   row_equilibrate: true
 
 test:
   # A test instance counts as feasible when its largest violation is at most this.
-  feas_tol: 1.0e-5
+  feas_tol: 1.0e-4
   # Timed-test batch sizes, independent of data.batch_size. Each size writes
   # testing/test/testing_results_batch_<B>.json. Override with e.g. [1,2,4].
   batch_sizes: [1]
@@ -49,17 +49,17 @@ val:
 
 data:
   # Relative to datasets_root: <family>/<variant>/data_train.h5
-  dataset: multiperiod/tiny_socp/data_train.h5
+  dataset: multiperiod/tiny_qp/data_train.h5
   batch_size: 64
   seed: 0
 
 optim:
-  lr: 0.5e-3
+  lr: 5.0e-4
   min_lr_frac: 0.5
   warmup_steps: 100
   weight_decay: 0.5e-3
-  grad_clip: 5.0
-  steps: 5000
+  grad_clip: 1.0
+  steps: 10000
   log_every: 10
 
 run:

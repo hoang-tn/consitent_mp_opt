@@ -3,6 +3,7 @@
     python -m training.train
     python -m training.train data.dataset=multiperiod/tiny_qp/data_train.h5
     python -m training.train optim.steps=5 proj.n_iter=20
+    python -m training.train --config-name train/socp data.dataset=multiperiod/tiny_socp/data_train.h5
 
 Self-supervised: the loss never reads the Gurobi labels. The network reads
 the stage tokens and predicts a solution inside the box. Douglas-Rachford
@@ -271,7 +272,7 @@ def report_test(cfg, graphdef, state, train_template):
     return reports
 
 
-@hydra.main(config_path=str(CONFIG_DIR), config_name='train/single')
+@hydra.main(config_path=str(CONFIG_DIR), config_name='train/qp')
 def main(cfg: DictConfig):
     run_train(cfg)
 

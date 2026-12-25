@@ -1,10 +1,10 @@
 #!/bin/bash
 # Submit one SLURM job per problem config under configs/problem/<family>/<variant>.yaml.
-# Each job runs generate.sh for that problem (train, val, test splits).
+# Each job runs generate.sh for that problem (train, val, test splits; test only for *_longer).
 # Logs go to logs/datagen/<family>_<variant>_<jobid>.out.
 #   bash scripts/data_generation/submit_all.sh
 #   PARTITION=mit_normal TIME=08:00:00 CPUS=16 MEM=64G bash scripts/data_generation/submit_all.sh
-# NUM_TRAIN, NUM_VAL, NUM_TEST, and SEED are passed through to generate.sh.
+# NUM_TRAIN, NUM_VAL, NUM_TEST, SEED, and SPLITS are passed through to generate.sh.
 
 set -euo pipefail
 

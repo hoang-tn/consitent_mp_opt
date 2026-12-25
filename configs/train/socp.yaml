@@ -1,0 +1,18 @@
+# @package _global_
+# Single-family training.
+#   python -m training.train
+#   python -m training.train data.dataset=multiperiod/tiny_qp/data_train.h5
+
+defaults:
+  - default
+  - _self_
+
+name: socp
+
+data:
+  dataset: multiperiod/tiny_socp/data_train.h5
+
+proj:
+  n_iter: 150
+  sigma: 0.1 
+  omega: 1.9
