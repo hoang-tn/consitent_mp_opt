@@ -1,0 +1,89 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Testing / coverage / type checkers
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated datasets
+datasets/
+*.h5
+*.hdf5
+
+# Model checkpoints and training outputs
+results/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+runs/
+outputs/
+wandb/
+lightning_logs/
+tb_logs/
+*.tfevents.*
+
+# Logs
+*.log
+*.out
+*.err
+slurm-*.out
+slurm-*.err
+logs/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+*.tmp
+*.bak
+.cursor/
+.claude/
+.ruff_cache/
+docs/
+experiments/
+notebooks/*
+
+datasets/
+results/

@@ -1,0 +1,15 @@
+# No console and no file. Training progress uses print(), which this does not touch.
+# Dataset generation attaches its own stdout handler after Hydra starts.
+version: 1
+handlers:
+  noop:
+    class: logging.NullHandler
+root:
+  level: WARNING
+  handlers: [noop]
+loggers:
+  hydra:
+    level: ERROR
+  absl:
+    level: ERROR
+disable_existing_loggers: false

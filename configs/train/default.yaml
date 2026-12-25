@@ -1,0 +1,74 @@
+# @package _global_
+# Shared training defaults.
+#   python -m training.train
+#   python -m training.train optim.steps=5 proj.n_iter=20
+
+defaults:
+  - override /hydra/hydra_logging: none
+  - override /hydra/job_logging: quiet
+
+datasets_root: ${oc.env:MULTI_PERIOD_DATASETS_ROOT,datasets}
+mixed_precision: true
+
+arch:
+  hid: 64
+  num_heads: 4
+  num_layers: 4
+
+# projection_loss (nn.loss):
+# coeff_obj f(x) + coeff_prox ||x_hat - x||^2 / n + coeff_vio ||violation(x)||_1
+# on the projected x.
+loss:
+  coeff_obj: 1.0
+  coeff_prox: 0.05
+  coeff_vio: 50.0
+
+proj:
+  n_iter: 100
+  sigma: 0.03 # try setting to 0.01
+  omega: 1.9
+  dr_bwd: dense
+  row_equilibrate: true
+
+test:
+  # A test instance counts as feasible when its largest violation is at most this.
+  feas_tol: 1.0e-5
+  # Timed-test batch sizes, independent of data.batch_size. Each size writes
+  # testing/test/testing_results_batch_<B>.json. Override with e.g. [1,2,4].
+  batch_sizes: [1]
+
+# Periodic check on the labeled sibling data_val.h5 (generate it with
+# split=val). The relative gap and the feasible fraction are appended to
+# validation/metrics.jsonl. Timing still runs only after the last step, on
+# data_test.h5. every: 0 turns the check off. A missing data_val.h5 skips it.
+val:
+  every: 200
+  # First this many instances, in file order. 0 uses the whole file.
+  num: 64
+  batch_size: 64
+
+data:
+  # Relative to datasets_root: <family>/<variant>/data_train.h5
+  dataset: multiperiod/tiny_socp/data_train.h5
+  batch_size: 64
+  seed: 0
+
+optim:
+  lr: 0.5e-3
+  min_lr_frac: 0.5
+  warmup_steps: 100
+  weight_decay: 0.5e-3
+  grad_clip: 5.0
+  steps: 5000
+  log_every: 10
+
+run:
+  results_dir: results
+  save: true
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .
