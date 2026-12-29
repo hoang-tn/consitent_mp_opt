@@ -965,3 +965,112 @@ step  9140/10000  loss=-1.9329  obj=-0.47984  viol_l1=5e-13  prox=0.0262  cons=0
 step  9150/10000  loss=-2.3879  obj=-0.51778  viol_l1=1.47e-06  prox=0.025  cons=0.000894  chunk_obj=-1.8733  chunk_viol=1.48e-13  grad=0.749
 step  9160/10000  loss=-1.4545  obj=0.13032  viol_l1=0.00296  prox=0.0282  cons=0.000818  chunk_obj=-1.7358  chunk_viol=5.56e-13  grad=0.819
 step  9170/10000  loss=-1.9769  obj=-0.26553  viol_l1=2.15e-13  prox=0.0252  cons=0.000929  chunk_obj=-1.7144  chunk_viol=7.94e-14  grad=0.642
+step  9180/10000  loss=-2.2353  obj=-0.46269  viol_l1=2.02e-11  prox=0.0233  cons=0.00096  chunk_obj=-1.7755  chunk_viol=1.07e-11  grad=0.889
+step  9190/10000  loss=-2.9656  obj=-1.0725  viol_l1=5.68e-12  prox=0.0222  cons=0.000755  chunk_obj=-1.8957  chunk_viol=9.12e-14  grad=0.765
+step  9200/10000  loss=-3.2771  obj=-1.0773  viol_l1=1.93e-13  prox=0.0242  cons=0.000909  chunk_obj=-2.2029  chunk_viol=9.69e-14  grad=0.756
+val  step  9200/10000  n=64  gap=+4.0319e-03  |gap|=4.0453e-03  feasible=98.4%
+step  9210/10000  loss=-2.6583  obj=-0.84402  viol_l1=4.42e-11  prox=0.0241  cons=0.00106  chunk_obj=-1.8174  chunk_viol=1.09e-11  grad=0.634
+step  9220/10000  loss=-3.5442  obj=-1.0855  viol_l1=2.94e-11  prox=0.023  cons=0.00101  chunk_obj=-2.4616  chunk_viol=1.35e-13  grad=1.24
+step  9230/10000  loss=-4.3994  obj=-1.6275  viol_l1=1.79e-12  prox=0.0248  cons=0.00106  chunk_obj=-2.7751  chunk_viol=6.09e-13  grad=0.899
+step  9240/10000  loss=-2.1688  obj=-0.23683  viol_l1=2.53e-13  prox=0.0253  cons=0.000978  chunk_obj=-1.9351  chunk_viol=9.16e-14  grad=0.978
+step  9250/10000  loss=-3.3888  obj=-1.286  viol_l1=8.73e-11  prox=0.0246  cons=0.000938  chunk_obj=-2.1058  chunk_viol=8.31e-11  grad=0.587
+step  9260/10000  loss=-2.6155  obj=-0.78193  viol_l1=2.35e-13  prox=0.0239  cons=0.001  chunk_obj=-1.8366  chunk_viol=1.05e-13  grad=1.49
+step  9270/10000  loss=-1.3148  obj=-0.27528  viol_l1=1.11e-12  prox=0.0255  cons=0.000891  chunk_obj=-1.0427  chunk_viol=3.1e-12  grad=0.611
+step  9280/10000  loss=-2.0079  obj=-0.30596  viol_l1=1.7e-13  prox=0.0243  cons=0.000898  chunk_obj=-1.7049  chunk_viol=9.53e-14  grad=0.715
+step  9290/10000  loss=-2.426  obj=-0.78342  viol_l1=4.76e-12  prox=0.0232  cons=0.001  chunk_obj=-1.6456  chunk_viol=4.04e-12  grad=0.924
+step  9300/10000  loss=-4.1957  obj=-1.6062  viol_l1=3.85e-12  prox=0.023  cons=0.000776  chunk_obj=-2.5922  chunk_viol=3.83e-12  grad=1.46
+step  9310/10000  loss=-2.789  obj=-0.84394  viol_l1=5.29e-11  prox=0.0241  cons=0.000871  chunk_obj=-1.948  chunk_viol=2.53e-11  grad=0.617
+step  9320/10000  loss=-4.9067  obj=-2.0183  viol_l1=6.05e-13  prox=0.0231  cons=0.000914  chunk_obj=-2.8912  chunk_viol=2.53e-13  grad=0.844
+step  9330/10000  loss=-3.3899  obj=-1.4338  viol_l1=2.04e-13  prox=0.0234  cons=0.000962  chunk_obj=-1.959  chunk_viol=8.61e-14  grad=0.616
+step  9340/10000  loss=-1.2109  obj=0.2335  viol_l1=3.58e-13  prox=0.0256  cons=0.00085  chunk_obj=-1.4475  chunk_viol=1.01e-13  grad=0.681
+step  9350/10000  loss=-3.0036  obj=-1.0076  viol_l1=1.46e-12  prox=0.024  cons=0.000962  chunk_obj=-1.9989  chunk_viol=9.75e-13  grad=0.582
+step  9360/10000  loss=-0.8535  obj=0.24206  viol_l1=8.08e-12  prox=0.0258  cons=0.00096  chunk_obj=-1.0988  chunk_viol=8.82e-13  grad=0.851
+step  9370/10000  loss=-2.5075  obj=-0.59356  viol_l1=3.97e-11  prox=0.023  cons=0.000884  chunk_obj=-1.9167  chunk_viol=5.46e-11  grad=0.634
+step  9380/10000  loss=-1.6582  obj=-0.17123  viol_l1=6.72e-12  prox=0.0245  cons=0.000968  chunk_obj=-1.4901  chunk_viol=8.83e-12  grad=0.578
+step  9390/10000  loss=-3.0864  obj=-1.307  viol_l1=2.49e-11  prox=0.0237  cons=0.000789  chunk_obj=-1.7821  chunk_viol=1.24e-12  grad=0.668
+step  9400/10000  loss=-3.1248  obj=-0.94209  viol_l1=3.44e-11  prox=0.025  cons=0.00097  chunk_obj=-2.1858  chunk_viol=1.09e-12  grad=0.831
+val  step  9400/10000  n=64  gap=+3.7824e-03  |gap|=3.7914e-03  feasible=98.4%
+step  9410/10000  loss=-3.6871  obj=-1.4079  viol_l1=3.38e-13  prox=0.0222  cons=0.000817  chunk_obj=-2.282  chunk_viol=1.01e-13  grad=0.662
+step  9420/10000  loss=-1.7622  obj=-0.15563  viol_l1=3.87e-11  prox=0.0265  cons=0.000931  chunk_obj=-1.6097  chunk_viol=2.39e-12  grad=0.528
+step  9430/10000  loss=0.62747  obj=1.064  viol_l1=1.17e-11  prox=0.0268  cons=0.000955  chunk_obj=-0.43977  chunk_viol=1.77e-12  grad=0.423
+step  9440/10000  loss=-1.5126  obj=-0.57678  viol_l1=3.93e-11  prox=0.0256  cons=0.000832  chunk_obj=-0.93886  chunk_viol=8.8e-11  grad=0.774
+step  9450/10000  loss=-2.6157  obj=-0.63398  viol_l1=0.000206  prox=0.0232  cons=0.000939  chunk_obj=-1.995  chunk_viol=1.5e-12  grad=0.452
+step  9460/10000  loss=-1.1117  obj=-0.14518  viol_l1=0.00397  prox=0.0262  cons=0.000937  chunk_obj=-1.1679  chunk_viol=1.17e-13  grad=0.495
+step  9470/10000  loss=-1.8847  obj=-0.20587  viol_l1=6.67e-11  prox=0.0254  cons=0.000993  chunk_obj=-1.682  chunk_viol=4.05e-11  grad=0.454
+step  9480/10000  loss=-2.5182  obj=-0.70573  viol_l1=4.96e-12  prox=0.0225  cons=0.000838  chunk_obj=-1.8152  chunk_viol=7.52e-12  grad=0.632
+step  9490/10000  loss=-1.4462  obj=-0.10843  viol_l1=4.54e-10  prox=0.025  cons=0.00113  chunk_obj=-1.341  chunk_viol=4.19e-10  grad=0.49
+step  9500/10000  loss=-1.6716  obj=-0.29413  viol_l1=4.03e-12  prox=0.0244  cons=0.000893  chunk_obj=-1.3803  chunk_viol=2e-11  grad=0.508
+step  9510/10000  loss=-1.6034  obj=-0.14219  viol_l1=7.55e-13  prox=0.0246  cons=0.00102  chunk_obj=-1.4643  chunk_viol=5.13e-13  grad=0.838
+step  9520/10000  loss=-2.6998  obj=-0.51704  viol_l1=3.94e-13  prox=0.0239  cons=0.00088  chunk_obj=-2.1856  chunk_viol=2.41e-13  grad=0.598
+step  9530/10000  loss=-3.1674  obj=-1.1685  viol_l1=2.01e-13  prox=0.0213  cons=0.000756  chunk_obj=-2.0014  chunk_viol=9.81e-14  grad=0.415
+step  9540/10000  loss=-2.5105  obj=-0.44981  viol_l1=2.03e-11  prox=0.0244  cons=0.000855  chunk_obj=-2.0636  chunk_viol=5.68e-12  grad=0.668
+step  9550/10000  loss=-1.677  obj=-0.30161  viol_l1=1.14e-10  prox=0.0256  cons=0.00097  chunk_obj=-1.3785  chunk_viol=3.53e-12  grad=0.511
+step  9560/10000  loss=-3.0725  obj=-1.2833  viol_l1=5.21e-11  prox=0.0237  cons=0.00088  chunk_obj=-1.7922  chunk_viol=3.11e-11  grad=0.5
+step  9570/10000  loss=-3.9952  obj=-1.6454  viol_l1=1.23e-05  prox=0.0234  cons=0.000953  chunk_obj=-2.3533  chunk_viol=9e-13  grad=0.756
+step  9580/10000  loss=-0.98211  obj=0.21151  viol_l1=6.2e-11  prox=0.0246  cons=0.000763  chunk_obj=-1.1965  chunk_viol=6.24e-11  grad=0.434
+step  9590/10000  loss=-0.8902  obj=0.34535  viol_l1=2.18e-13  prox=0.0239  cons=0.000866  chunk_obj=-1.2384  chunk_viol=8.81e-14  grad=0.63
+step  9600/10000  loss=-2.8924  obj=-0.86386  viol_l1=1.09e-11  prox=0.0234  cons=0.000821  chunk_obj=-2.0313  chunk_viol=1.69e-11  grad=0.576
+val  step  9600/10000  n=64  gap=+4.0404e-03  |gap|=4.0518e-03  feasible=98.4%
+step  9610/10000  loss=-2.6186  obj=-0.75461  viol_l1=1.13e-12  prox=0.0235  cons=0.000878  chunk_obj=-1.8669  chunk_viol=7.65e-13  grad=0.391
+step  9620/10000  loss=-3.5456  obj=-1.2418  viol_l1=6.16e-13  prox=0.023  cons=0.000966  chunk_obj=-2.3067  chunk_viol=1.65e-09  grad=0.584
+step  9630/10000  loss=-2.9467  obj=-0.89982  viol_l1=1.59e-11  prox=0.0237  cons=0.000946  chunk_obj=-2.0499  chunk_viol=2.15e-13  grad=0.716
+step  9640/10000  loss=-5.1223  obj=-2.133  viol_l1=3.13e-13  prox=0.0231  cons=0.000901  chunk_obj=-2.9921  chunk_viol=1.41e-13  grad=0.665
+step  9650/10000  loss=-1.6567  obj=-0.15509  viol_l1=2.21e-13  prox=0.0237  cons=0.000959  chunk_obj=-1.5045  chunk_viol=2.66e-12  grad=0.667
+step  9660/10000  loss=-3.1772  obj=-0.98127  viol_l1=2.8e-13  prox=0.0228  cons=0.000752  chunk_obj=-2.1987  chunk_viol=1.92e-13  grad=0.691
+step  9670/10000  loss=-3.2556  obj=-0.83345  viol_l1=9.55e-05  prox=0.0245  cons=0.000952  chunk_obj=-2.43  chunk_viol=5.7e-12  grad=0.606
+step  9680/10000  loss=-3.3641  obj=-0.98199  viol_l1=2.04e-13  prox=0.0231  cons=0.000838  chunk_obj=-2.3849  chunk_viol=9.39e-14  grad=0.437
+step  9690/10000  loss=-4.3208  obj=-1.5065  viol_l1=6.13e-11  prox=0.0224  cons=0.000784  chunk_obj=-2.8169  chunk_viol=8.96e-13  grad=0.774
+step  9700/10000  loss=-0.95467  obj=0.11438  viol_l1=9.33e-11  prox=0.0229  cons=0.000812  chunk_obj=-1.0719  chunk_viol=2.1e-10  grad=1.14
+step  9710/10000  loss=-1.7429  obj=-0.30257  viol_l1=1.94e-13  prox=0.0244  cons=0.000842  chunk_obj=-1.4433  chunk_viol=9.4e-14  grad=0.672
+step  9720/10000  loss=-1.3793  obj=-0.044649  viol_l1=1.2e-12  prox=0.0232  cons=0.000816  chunk_obj=-1.3374  chunk_viol=1.96e-12  grad=0.961
+step  9730/10000  loss=-1.3809  obj=-0.24716  viol_l1=3.36e-10  prox=0.0231  cons=0.00098  chunk_obj=-1.1367  chunk_viol=3.4e-11  grad=0.518
+step  9740/10000  loss=-0.83027  obj=0.047787  viol_l1=5.42e-11  prox=0.0255  cons=0.000912  chunk_obj=-0.88111  chunk_viol=4.3e-11  grad=0.716
+step  9750/10000  loss=-2.8832  obj=-1.3076  viol_l1=1.01e-10  prox=0.0219  cons=0.000838  chunk_obj=-1.5784  chunk_viol=7.51e-11  grad=1.02
+step  9760/10000  loss=-2.2198  obj=-0.41206  viol_l1=4.89e-12  prox=0.0226  cons=0.000889  chunk_obj=-1.8106  chunk_viol=1.81e-12  grad=0.503
+step  9770/10000  loss=-3.8407  obj=-1.4584  viol_l1=1.86e-11  prox=0.022  cons=0.000895  chunk_obj=-2.3852  chunk_viol=1.68e-11  grad=0.464
+step  9780/10000  loss=-2.8995  obj=-0.83798  viol_l1=1.43e-10  prox=0.0249  cons=0.000959  chunk_obj=-2.0646  chunk_viol=7.52e-11  grad=0.507
+step  9790/10000  loss=-3.0618  obj=-1.2119  viol_l1=5.58e-13  prox=0.0233  cons=0.000956  chunk_obj=-1.8529  chunk_viol=8.24e-14  grad=0.726
+step  9800/10000  loss=-0.14608  obj=0.77536  viol_l1=2.53e-11  prox=0.0249  cons=0.001  chunk_obj=-0.92451  chunk_viol=2.73e-11  grad=0.49
+val  step  9800/10000  n=64  gap=+3.8721e-03  |gap|=3.8837e-03  feasible=98.4%
+step  9810/10000  loss=-2.1011  obj=-0.39173  viol_l1=1.9e-12  prox=0.0269  cons=0.000926  chunk_obj=-1.7125  chunk_viol=1.65e-13  grad=0.436
+step  9820/10000  loss=-3.5096  obj=-1.1229  viol_l1=6.94e-11  prox=0.0245  cons=0.000954  chunk_obj=-2.3897  chunk_viol=5.82e-11  grad=0.81
+step  9830/10000  loss=-3.0715  obj=-0.97656  viol_l1=1.23e-11  prox=0.0227  cons=0.00102  chunk_obj=-2.0978  chunk_viol=5.81e-13  grad=1.04
+step  9840/10000  loss=-2.9079  obj=-1.0693  viol_l1=8.86e-13  prox=0.0232  cons=0.000941  chunk_obj=-1.8415  chunk_viol=3.28e-12  grad=0.773
+step  9850/10000  loss=-3.0021  obj=-1.1454  viol_l1=1.8e-13  prox=0.0238  cons=0.000927  chunk_obj=-1.8597  chunk_viol=1e-13  grad=0.469
+step  9860/10000  loss=-1.4353  obj=-0.085643  viol_l1=1e-10  prox=0.0262  cons=0.000753  chunk_obj=-1.3526  chunk_viol=6.81e-11  grad=0.641
+step  9870/10000  loss=-1.3234  obj=-0.060119  viol_l1=2.02e-13  prox=0.0239  cons=0.000937  chunk_obj=-1.2662  chunk_viol=9.61e-14  grad=0.747
+step  9880/10000  loss=-2.8569  obj=-0.83959  viol_l1=0.000375  prox=0.0262  cons=0.000989  chunk_obj=-2.0392  chunk_viol=7.49e-11  grad=1.21
+step  9890/10000  loss=-3.4335  obj=-1.2656  viol_l1=2.02e-13  prox=0.0255  cons=0.000889  chunk_obj=-2.1709  chunk_viol=8.36e-14  grad=0.483
+step  9900/10000  loss=-3.5952  obj=-1.0629  viol_l1=0.00261  prox=0.0221  cons=0.000912  chunk_obj=-2.6658  chunk_viol=5.65e-11  grad=0.902
+step  9910/10000  loss=-3.4354  obj=-1.3353  viol_l1=1.66e-13  prox=0.0216  cons=0.000751  chunk_obj=-2.1027  chunk_viol=9.65e-14  grad=1.14
+step  9920/10000  loss=-1.2556  obj=-0.010561  viol_l1=7.83e-08  prox=0.0238  cons=0.000852  chunk_obj=-1.2479  chunk_viol=5.32e-11  grad=0.528
+step  9930/10000  loss=-1.3864  obj=0.30129  viol_l1=5.35e-11  prox=0.0273  cons=0.000993  chunk_obj=-1.691  chunk_viol=1.44e-10  grad=0.812
+step  9940/10000  loss=-2.6085  obj=-0.85319  viol_l1=5.66e-12  prox=0.0256  cons=0.000808  chunk_obj=-1.7583  chunk_viol=9.02e-12  grad=0.643
+step  9950/10000  loss=-0.50477  obj=0.037721  viol_l1=3.48e-11  prox=0.0239  cons=0.000916  chunk_obj=-0.5455  chunk_viol=3.18e-11  grad=0.524
+step  9960/10000  loss=-1.3444  obj=0.12093  viol_l1=2.86e-13  prox=0.0247  cons=0.000832  chunk_obj=-1.4682  chunk_viol=1.27e-13  grad=0.414
+step  9970/10000  loss=-2.9985  obj=-1.0839  viol_l1=4.94e-11  prox=0.0238  cons=0.000732  chunk_obj=-1.9173  chunk_viol=2.23e-11  grad=0.553
+step  9980/10000  loss=-0.097633  obj=0.80394  viol_l1=3.84e-12  prox=0.0262  cons=0.00104  chunk_obj=-0.90478  chunk_viol=7.08e-13  grad=0.7
+step  9990/10000  loss=-0.96229  obj=0.41867  viol_l1=8.31e-12  prox=0.0251  cons=0.000912  chunk_obj=-1.384  chunk_viol=2.05e-11  grad=0.571
+step 10000/10000  loss=-3.194  obj=-1.0378  viol_l1=4.74e-11  prox=0.022  cons=0.000986  chunk_obj=-2.1591  chunk_viol=5.35e-11  grad=0.838
+val  step 10000/10000  n=64  gap=+4.0240e-03  |gap|=4.0368e-03  feasible=98.4%
+wrote results/consistency/I_w1/proposed/multiperiod/tiny_socp/seed_0/models/last
+
+test datasets/multiperiod/tiny_socp/data_test.h5  n=500
+  batch_size=1
+    Samples: 500 (500 labeled) | Batch size: 1 | Num batches: 500
+    Per sample: NN 1.434e-03s | DR 3.920e-03s | NN+DR 5.354e-03s
+    Feasible: 100.0% | Max violation mean 1.185e-11, max 4.375e-09 (ineq 4.4e-09, eq 4.3e-14, box 1.5e-11, cone 2.0e-10)
+    Cost -0.494945 vs Gurobi -0.505476 | Gap +4.7026e-03 (|gap| 4.7026e-03, max +7.0128e-02, feasible rows +4.7026e-03)
+    x vs x*: L1 1.329e-02, L2 1.858e-01, Linf max 4.527e-01
+    Speedup (NN+DR) 1.34x | NN only 5.06x | Gurobi total 3.5864s vs prediction 2.6772s
+    Summary results saved to results/consistency/I_w1/proposed/multiperiod/tiny_socp/seed_0/testing/test/testing_results_batch_1.json
+    Per-batch details saved to results/consistency/I_w1/proposed/multiperiod/tiny_socp/seed_0/testing/test/testing_batch_details_batch_1.json
+test datasets/multiperiod/tiny_socp_longer/data_val.h5  n=500  T=13..20  n_iter=150  device=cuda:0
+  batch_size=64
+    Samples: 500 (500 labeled) | Batch size: 64 | Num batches: 8
+    Per sample: NN 2.883e-05s | DR 1.403e-04s | NN+DR 1.691e-04s
+    Feasible: 99.6% | Max violation mean 2.996e-06, max 1.350e-03 (ineq 1.3e-03, eq 4.3e-14, box 5.4e-05, cone 5.4e-05)
+    Cost -1.804354 vs Gurobi -2.533905 | Gap +2.4546e-01 (|gap| 2.4546e-01, max +1.8378e+00, feasible rows +2.4149e-01)
+    x vs x*: L1 6.024e-02, L2 1.601e+00, Linf max 1.978e+00
+    Speedup (NN+DR) 110.17x | NN only 680.98x | Gurobi total 9.2830s vs prediction 0.0846s
+    Summary results saved to /orcd/pool/004/hoangh/Projects/consistent_mp_opt/results/consistency/I_w1/proposed/multiperiod/tiny_socp/seed_0/testing/tiny_socp_longer_val/testing_results_batch_64.json
