@@ -6,6 +6,7 @@
 # C and D pull the chunk's raw output toward the projected solution, E and F toward the
 # raw output on the full horizon (consistency.target).
 #   G  B plus the objective of the tail problem    H  F plus the objective of the tail problem
+#   I  E plus the objective of the tail problem
 # CHUNK_WEIGHT (default 1) scales that objective (consistency.chunk_loss_weight).
 # Each run trains on tiny_<kind> and is then scored on tiny_<kind>_longer. Runs go to
 # results/consistency/<arm>/, so results/proposed/ is not touched.
@@ -51,6 +52,7 @@ for seed in ${SEEDS}; do
         F) offset="${OFFSET}"; weight="${WEIGHT}"; target=raw ;;
         G) offset="${OFFSET}"; weight=0; chunk="${CHUNK_WEIGHT:-1}" ;;
         H) offset="${OFFSET}"; weight="${WEIGHT}"; target=raw; chunk="${CHUNK_WEIGHT:-1}" ;;
+        I) offset=0;           weight="${WEIGHT}"; target=raw; chunk="${CHUNK_WEIGHT:-1}" ;;
         *) echo "unknown arm: ${arm}" >&2; exit 1 ;;
       esac
       results="${OUT}/${arm}${TAG}"

@@ -35,10 +35,6 @@ dmypy.json
 # Jupyter
 .ipynb_checkpoints/
 
-# Generated datasets
-datasets/
-*.h5
-*.hdf5
 
 # Model checkpoints and training outputs
 results/
@@ -53,14 +49,6 @@ wandb/
 lightning_logs/
 tb_logs/
 *.tfevents.*
-
-# Logs
-*.log
-*.out
-*.err
-slurm-*.out
-slurm-*.err
-logs/
 
 # Environment / secrets
 .env
@@ -84,6 +72,4 @@ Thumbs.db
 docs/
 experiments/
 notebooks/*
-
-datasets/
-results/
+AGENTS.md

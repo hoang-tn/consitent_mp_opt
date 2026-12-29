@@ -1,0 +1,1076 @@
+=== socp arm=D seed=0
+training 50000 instances from datasets/multiperiod/tiny_socp/data_train.h5 for 10000 steps (batch_size=64, n_s=9, T <= 12)
+validation every 200 steps on 64 instances from datasets/multiperiod/tiny_socp/data_val.h5
+step     1/10000  loss=55.736  obj=55.71  viol_l1=3.14e-09  prox=0.509  grad=346
+val  step     1/10000  n=64  gap=+3.0677e+01  |gap|=3.0677e+01  feasible=100.0%
+step    10/10000  loss=45.925  obj=45.902  viol_l1=2.31e-13  prox=0.464  grad=288
+step    20/10000  loss=24.212  obj=24.19  viol_l1=1.72e-13  prox=0.425  grad=128
+step    30/10000  loss=9.9112  obj=9.897  viol_l1=1.62e-13  prox=0.282  grad=61.9
+step    40/10000  loss=4.7245  obj=4.7117  viol_l1=4.02e-13  prox=0.256  grad=25
+step    50/10000  loss=2.8902  obj=2.8789  viol_l1=1.64e-13  prox=0.226  grad=9.97
+step    60/10000  loss=2.4147  obj=2.4039  viol_l1=2.17e-13  prox=0.216  grad=22.1
+step    70/10000  loss=1.4295  obj=1.4183  viol_l1=2.46e-13  prox=0.224  grad=7.68
+step    80/10000  loss=1.5777  obj=1.5657  viol_l1=2.27e-13  prox=0.239  grad=15.4
+step    90/10000  loss=0.33007  obj=0.31894  viol_l1=4.02e-12  prox=0.223  grad=38.3
+step   100/10000  loss=0.79351  obj=0.7823  viol_l1=1.92e-13  prox=0.224  grad=15.4
+step   110/10000  loss=0.62433  obj=0.61336  viol_l1=2.58e-13  prox=0.219  grad=10.1
+step   120/10000  loss=0.31738  obj=0.30642  viol_l1=2.43e-13  prox=0.219  grad=12.8
+step   130/10000  loss=0.35847  obj=0.34789  viol_l1=2.11e-13  prox=0.212  grad=19.4
+step   140/10000  loss=1.2076  obj=1.1964  viol_l1=2.19e-13  prox=0.225  grad=18.5
+step   150/10000  loss=0.74926  obj=0.73852  viol_l1=2.24e-13  prox=0.215  grad=16.9
+step   160/10000  loss=1.1125  obj=1.1006  viol_l1=5.69e-13  prox=0.238  grad=16.3
+step   170/10000  loss=0.15916  obj=0.14792  viol_l1=2.21e-13  prox=0.225  grad=7.88
+step   180/10000  loss=0.10838  obj=0.096732  viol_l1=1.64e-05  prox=0.217  grad=14.9
+step   190/10000  loss=0.458  obj=0.44706  viol_l1=2.47e-13  prox=0.219  grad=23.5
+step   200/10000  loss=1.3381  obj=1.3272  viol_l1=2.35e-11  prox=0.218  grad=8.59
+val  step   200/10000  n=64  gap=+4.4985e-01  |gap|=4.4985e-01  feasible=98.4%
+step   210/10000  loss=0.93767  obj=0.92615  viol_l1=4e-13  prox=0.23  grad=14.4
+step   220/10000  loss=0.9696  obj=0.95862  viol_l1=2.27e-13  prox=0.22  grad=11.4
+step   230/10000  loss=0.85461  obj=0.84294  viol_l1=2.59e-13  prox=0.233  grad=11.8
+step   240/10000  loss=0.50069  obj=0.48919  viol_l1=7.05e-12  prox=0.23  grad=8.1
+step   250/10000  loss=0.57931  obj=0.56807  viol_l1=2.47e-13  prox=0.225  grad=12.9
+step   260/10000  loss=1.1375  obj=1.1269  viol_l1=2.03e-13  prox=0.213  grad=18.4
+step   270/10000  loss=0.13437  obj=0.12359  viol_l1=2.34e-13  prox=0.216  grad=8.36
+step   280/10000  loss=0.51875  obj=0.50816  viol_l1=2.45e-13  prox=0.212  grad=11.6
+step   290/10000  loss=-0.22537  obj=-0.23516  viol_l1=7.96e-12  prox=0.196  grad=15.7
+step   300/10000  loss=0.33015  obj=0.3186  viol_l1=2.49e-13  prox=0.231  grad=12.9
+step   310/10000  loss=0.5716  obj=0.5601  viol_l1=2.16e-13  prox=0.23  grad=6.27
+step   320/10000  loss=-0.78314  obj=-0.79478  viol_l1=2.5e-13  prox=0.233  grad=21.6
+step   330/10000  loss=0.2978  obj=0.28694  viol_l1=1.51e-12  prox=0.217  grad=17.5
+step   340/10000  loss=1.4795  obj=1.4674  viol_l1=2.15e-13  prox=0.243  grad=20.8
+step   350/10000  loss=-0.6021  obj=-0.61292  viol_l1=2.24e-13  prox=0.216  grad=8.57
+step   360/10000  loss=0.99317  obj=0.95032  viol_l1=0.000639  prox=0.218  grad=7.48
+step   370/10000  loss=0.49954  obj=0.46247  viol_l1=0.000513  prox=0.228  grad=15.4
+step   380/10000  loss=1.2221  obj=1.2111  viol_l1=2.09e-13  prox=0.22  grad=7.98
+step   390/10000  loss=0.77018  obj=0.75894  viol_l1=2.6e-13  prox=0.225  grad=11
+step   400/10000  loss=0.12742  obj=0.11565  viol_l1=1.69e-11  prox=0.236  grad=11.7
+val  step   400/10000  n=64  gap=+3.6629e-01  |gap|=3.6629e-01  feasible=98.4%
+step   410/10000  loss=0.34526  obj=0.33456  viol_l1=1.47e-12  prox=0.214  grad=9.01
+step   420/10000  loss=0.60243  obj=0.59139  viol_l1=2.28e-13  prox=0.221  grad=13.3
+step   430/10000  loss=-0.11522  obj=-0.12575  viol_l1=1.15e-09  prox=0.211  grad=22.6
+step   440/10000  loss=0.22291  obj=0.21227  viol_l1=2.47e-13  prox=0.213  grad=12
+step   450/10000  loss=0.16976  obj=0.15903  viol_l1=2.01e-13  prox=0.215  grad=10.9
+step   460/10000  loss=1.1486  obj=1.1371  viol_l1=3.77e-12  prox=0.231  grad=7.8
+step   470/10000  loss=0.7653  obj=0.75447  viol_l1=2.3e-13  prox=0.217  grad=7.54
+step   480/10000  loss=1.2477  obj=1.2363  viol_l1=1.99e-13  prox=0.229  grad=15.8
+step   490/10000  loss=0.9098  obj=0.89785  viol_l1=1.94e-13  prox=0.239  grad=12.2
+step   500/10000  loss=-0.38514  obj=-0.39608  viol_l1=2.8e-12  prox=0.219  grad=13.1
+step   510/10000  loss=0.22386  obj=0.21256  viol_l1=8.38e-12  prox=0.226  grad=10.2
+step   520/10000  loss=-0.15147  obj=-0.16266  viol_l1=1.46e-11  prox=0.224  grad=10.8
+step   530/10000  loss=0.032951  obj=0.02102  viol_l1=2.22e-13  prox=0.239  grad=9.78
+step   540/10000  loss=1.1212  obj=1.1097  viol_l1=2.36e-13  prox=0.23  grad=5.55
+step   550/10000  loss=0.24723  obj=0.23663  viol_l1=9.91e-12  prox=0.212  grad=10.8
+step   560/10000  loss=-0.17556  obj=-0.18688  viol_l1=2.35e-13  prox=0.226  grad=16.1
+step   570/10000  loss=-0.091882  obj=-0.10265  viol_l1=1.99e-13  prox=0.215  grad=9.52
+step   580/10000  loss=0.61781  obj=0.60671  viol_l1=2.53e-13  prox=0.222  grad=6.82
+step   590/10000  loss=-0.1504  obj=-0.16176  viol_l1=2.05e-13  prox=0.227  grad=8.82
+step   600/10000  loss=0.18818  obj=0.17698  viol_l1=2.72e-13  prox=0.224  grad=16.5
+val  step   600/10000  n=64  gap=+3.3187e-01  |gap|=3.3187e-01  feasible=98.4%
+step   610/10000  loss=0.76687  obj=0.7561  viol_l1=1.62e-12  prox=0.215  grad=13.2
+step   620/10000  loss=0.64318  obj=0.63139  viol_l1=1.83e-11  prox=0.236  grad=6.79
+step   630/10000  loss=1.6005  obj=1.5886  viol_l1=5.08e-11  prox=0.239  grad=13.9
+step   640/10000  loss=0.54721  obj=0.53595  viol_l1=2.65e-13  prox=0.225  grad=13.8
+step   650/10000  loss=0.46184  obj=0.45096  viol_l1=2.07e-13  prox=0.218  grad=7.28
+step   660/10000  loss=0.81157  obj=0.79996  viol_l1=2.6e-13  prox=0.232  grad=17.3
+step   670/10000  loss=1.4127  obj=1.4009  viol_l1=4.87e-13  prox=0.236  grad=12.8
+step   680/10000  loss=0.068565  obj=0.056984  viol_l1=2.39e-13  prox=0.232  grad=13.2
+step   690/10000  loss=0.62041  obj=0.60902  viol_l1=2.03e-13  prox=0.228  grad=5.13
+step   700/10000  loss=0.60395  obj=0.593  viol_l1=2.71e-13  prox=0.219  grad=10.7
+step   710/10000  loss=-0.35509  obj=-0.36569  viol_l1=2.2e-13  prox=0.212  grad=6.91
+step   720/10000  loss=-0.65676  obj=-0.67027  viol_l1=5.03e-05  prox=0.22  grad=14
+step   730/10000  loss=-0.3416  obj=-0.35223  viol_l1=2.56e-13  prox=0.212  grad=11.7
+step   740/10000  loss=0.69798  obj=0.68697  viol_l1=1.39e-10  prox=0.22  grad=10.4
+step   750/10000  loss=0.69605  obj=0.685  viol_l1=4.04e-13  prox=0.221  grad=4.44
+step   760/10000  loss=-0.11043  obj=-0.1213  viol_l1=2.65e-13  prox=0.218  grad=5.93
+step   770/10000  loss=0.38146  obj=0.37032  viol_l1=8.12e-08  prox=0.223  grad=7.86
+step   780/10000  loss=0.3687  obj=0.35706  viol_l1=3.35e-10  prox=0.233  grad=6.99
+step   790/10000  loss=-0.40808  obj=-0.41875  viol_l1=6.81e-13  prox=0.213  grad=7.77
+step   800/10000  loss=0.13057  obj=0.11868  viol_l1=2.05e-13  prox=0.238  grad=5.82
+val  step   800/10000  n=64  gap=+3.1468e-01  |gap|=3.1468e-01  feasible=98.4%
+step   810/10000  loss=0.038693  obj=0.02745  viol_l1=1.37e-12  prox=0.225  grad=9.25
+step   820/10000  loss=-0.12828  obj=-0.13929  viol_l1=2.07e-13  prox=0.22  grad=7.26
+step   830/10000  loss=-0.31463  obj=-0.32596  viol_l1=1.08e-12  prox=0.226  grad=12.3
+step   840/10000  loss=0.66677  obj=0.65602  viol_l1=2.49e-13  prox=0.215  grad=11.3
+step   850/10000  loss=0.043885  obj=-0.081941  viol_l1=0.00229  prox=0.228  grad=5.57
+step   860/10000  loss=0.67903  obj=0.66731  viol_l1=2.16e-13  prox=0.234  grad=10.6
+step   870/10000  loss=-0.58952  obj=-0.60093  viol_l1=2.25e-13  prox=0.228  grad=9.88
+step   880/10000  loss=0.12781  obj=0.11663  viol_l1=7.5e-13  prox=0.224  grad=9.51
+step   890/10000  loss=0.12206  obj=0.10998  viol_l1=1.92e-05  prox=0.222  grad=8.92
+step   900/10000  loss=0.11203  obj=0.10168  viol_l1=2.18e-13  prox=0.207  grad=16.2
+step   910/10000  loss=0.89304  obj=0.81289  viol_l1=0.00137  prox=0.233  grad=8.03
+step   920/10000  loss=-0.22239  obj=-0.23422  viol_l1=6.96e-10  prox=0.237  grad=14.4
+step   930/10000  loss=-0.29107  obj=-0.31884  viol_l1=0.00034  prox=0.215  grad=3.01
+step   940/10000  loss=0.06606  obj=0.054684  viol_l1=1.15e-12  prox=0.228  grad=9.55
+step   950/10000  loss=0.089722  obj=0.078772  viol_l1=8.16e-13  prox=0.219  grad=8.12
+step   960/10000  loss=-0.17871  obj=-0.19043  viol_l1=1.39e-07  prox=0.234  grad=4.88
+step   970/10000  loss=0.3059  obj=0.29477  viol_l1=1.97e-13  prox=0.222  grad=8.72
+step   980/10000  loss=-0.16144  obj=-0.17278  viol_l1=2.19e-13  prox=0.227  grad=6.94
+step   990/10000  loss=0.82648  obj=0.80589  viol_l1=0.000187  prox=0.225  grad=8.49
+step  1000/10000  loss=1.3574  obj=1.3465  viol_l1=1.41e-10  prox=0.217  grad=10.3
+val  step  1000/10000  n=64  gap=+3.0455e-01  |gap|=3.0455e-01  feasible=98.4%
+step  1010/10000  loss=0.61109  obj=0.57288  viol_l1=2.07e-13  prox=0.219  cons=0.272  grad=9.19
+step  1020/10000  loss=-0.056711  obj=-0.089224  viol_l1=3.47e-13  prox=0.218  cons=0.216  grad=8.87
+step  1030/10000  loss=0.95546  obj=0.92004  viol_l1=1.72e-11  prox=0.239  cons=0.235  grad=16
+step  1040/10000  loss=-0.28849  obj=-0.32052  viol_l1=9.8e-12  prox=0.223  cons=0.209  grad=13.7
+step  1050/10000  loss=0.51906  obj=0.48763  viol_l1=3.06e-11  prox=0.219  cons=0.205  grad=2.19
+step  1060/10000  loss=-0.23553  obj=-0.26636  viol_l1=2.04e-13  prox=0.212  cons=0.202  grad=5.75
+step  1070/10000  loss=0.17862  obj=0.14875  viol_l1=3.25e-13  prox=0.213  cons=0.192  grad=9.58
+step  1080/10000  loss=0.46227  obj=0.42983  viol_l1=5.31e-12  prox=0.221  cons=0.214  grad=6.22
+step  1090/10000  loss=0.74999  obj=0.71868  viol_l1=1.18e-11  prox=0.219  cons=0.204  grad=7.46
+step  1100/10000  loss=-0.40708  obj=-0.43496  viol_l1=2.29e-11  prox=0.209  cons=0.174  grad=8.55
+step  1110/10000  loss=-0.025465  obj=-0.056282  viol_l1=1.86e-13  prox=0.233  cons=0.192  grad=11.4
+step  1120/10000  loss=0.84805  obj=0.81441  viol_l1=1.04e-11  prox=0.235  cons=0.219  grad=6.63
+step  1130/10000  loss=0.7446  obj=0.71444  viol_l1=1.31e-10  prox=0.213  cons=0.195  grad=16.4
+step  1140/10000  loss=1.1894  obj=1.1609  viol_l1=2.18e-09  prox=0.218  cons=0.177  grad=13.7
+step  1150/10000  loss=-0.85354  obj=-0.88445  viol_l1=5.45e-05  prox=0.219  cons=0.172  grad=17.5
+step  1160/10000  loss=0.091468  obj=0.059935  viol_l1=8.74e-13  prox=0.229  cons=0.201  grad=13
+step  1170/10000  loss=-1.0948  obj=-1.1226  viol_l1=2.26e-13  prox=0.202  cons=0.178  grad=9.65
+step  1180/10000  loss=0.46379  obj=0.43394  viol_l1=5.1e-08  prox=0.244  cons=0.176  grad=11.5
+step  1190/10000  loss=-0.73061  obj=-0.75801  viol_l1=3.62e-13  prox=0.215  cons=0.167  grad=4.75
+step  1200/10000  loss=-0.99654  obj=-1.0229  viol_l1=1.95e-13  prox=0.2  cons=0.164  grad=10.4
+val  step  1200/10000  n=64  gap=+2.7681e-01  |gap|=2.7681e-01  feasible=98.4%
+step  1210/10000  loss=-0.32837  obj=-0.40587  viol_l1=0.00103  prox=0.206  cons=0.159  grad=6.45
+step  1220/10000  loss=0.36401  obj=0.33651  viol_l1=6.46e-13  prox=0.207  cons=0.172  grad=3.21
+step  1230/10000  loss=-0.020102  obj=-0.046064  viol_l1=1.21e-10  prox=0.207  cons=0.156  grad=5.53
+step  1240/10000  loss=0.61599  obj=0.58721  viol_l1=2.66e-12  prox=0.219  cons=0.178  grad=6.45
+step  1250/10000  loss=-0.31118  obj=-0.33856  viol_l1=5.3e-11  prox=0.212  cons=0.168  grad=16.9
+step  1260/10000  loss=-0.042054  obj=-0.069462  viol_l1=2.01e-13  prox=0.208  cons=0.17  grad=10.5
+step  1270/10000  loss=-0.94928  obj=-0.97513  viol_l1=2.44e-13  prox=0.21  cons=0.154  grad=14.1
+step  1280/10000  loss=0.049084  obj=0.013037  viol_l1=0.00017  prox=0.214  cons=0.168  grad=10.8
+step  1290/10000  loss=-0.70346  obj=-0.73122  viol_l1=5.55e-10  prox=0.208  cons=0.173  grad=12.3
+step  1300/10000  loss=-0.13904  obj=-0.16695  viol_l1=1.82e-13  prox=0.211  cons=0.173  grad=8.9
+step  1310/10000  loss=-0.32062  obj=-0.34941  viol_l1=2.22e-10  prox=0.224  cons=0.176  grad=11.3
+step  1320/10000  loss=-0.50241  obj=-0.52845  viol_l1=6.76e-12  prox=0.196  cons=0.162  grad=11
+step  1330/10000  loss=0.5414  obj=0.51265  viol_l1=1.98e-13  prox=0.223  cons=0.176  grad=8.62
+step  1340/10000  loss=-0.5566  obj=-0.58361  viol_l1=2.32e-13  prox=0.208  cons=0.166  grad=11.3
+step  1350/10000  loss=0.28448  obj=0.25483  viol_l1=1.93e-12  prox=0.229  cons=0.182  grad=14.1
+step  1360/10000  loss=0.46283  obj=0.39825  viol_l1=0.000729  prox=0.221  cons=0.171  grad=13.7
+step  1370/10000  loss=-0.72978  obj=-0.75639  viol_l1=2.53e-12  prox=0.217  cons=0.157  grad=9.89
+step  1380/10000  loss=0.51549  obj=0.48841  viol_l1=3.81e-11  prox=0.208  cons=0.167  grad=5.15
+step  1390/10000  loss=-0.42739  obj=-0.45598  viol_l1=2.5e-11  prox=0.21  cons=0.181  grad=9.58
+step  1400/10000  loss=-0.053093  obj=-0.079259  viol_l1=2.5e-13  prox=0.204  cons=0.16  grad=6.36
+val  step  1400/10000  n=64  gap=+2.6025e-01  |gap|=2.6025e-01  feasible=98.4%
+step  1410/10000  loss=0.80771  obj=0.77931  viol_l1=3.79e-10  prox=0.213  cons=0.178  grad=6.78
+step  1420/10000  loss=0.58636  obj=0.55683  viol_l1=2.08e-13  prox=0.218  cons=0.186  grad=10.8
+step  1430/10000  loss=0.6639  obj=0.63575  viol_l1=2.11e-13  prox=0.213  cons=0.175  grad=12
+step  1440/10000  loss=-0.26069  obj=-0.28749  viol_l1=3.99e-13  prox=0.206  cons=0.165  grad=10.3
+step  1450/10000  loss=-0.6374  obj=-0.66586  viol_l1=2.22e-13  prox=0.221  cons=0.174  grad=6.07
+step  1460/10000  loss=0.45966  obj=0.36367  viol_l1=0.00134  prox=0.227  cons=0.176  grad=6.66
+step  1470/10000  loss=1.487  obj=1.4585  viol_l1=3.05e-11  prox=0.23  cons=0.17  grad=9.46
+step  1480/10000  loss=-0.16692  obj=-0.1936  viol_l1=7.49e-10  prox=0.209  cons=0.162  grad=8.05
+step  1490/10000  loss=0.40897  obj=0.3814  viol_l1=5.97e-06  prox=0.218  cons=0.164  grad=10.6
+step  1500/10000  loss=0.22674  obj=0.19917  viol_l1=2.47e-13  prox=0.227  cons=0.162  grad=4.78
+step  1510/10000  loss=-0.35469  obj=-0.38379  viol_l1=1.93e-13  prox=0.212  cons=0.185  grad=8.92
+step  1520/10000  loss=0.16836  obj=0.12383  viol_l1=0.000321  prox=0.224  cons=0.173  grad=5.41
+step  1530/10000  loss=0.021194  obj=-0.0051649  viol_l1=2.11e-13  prox=0.216  cons=0.156  grad=10.8
+step  1540/10000  loss=0.061972  obj=0.034893  viol_l1=2.12e-13  prox=0.215  cons=0.163  grad=11.5
+step  1550/10000  loss=0.53763  obj=0.51111  viol_l1=1.86e-13  prox=0.211  cons=0.16  grad=11.8
+step  1560/10000  loss=0.189  obj=0.14925  viol_l1=0.000259  prox=0.214  cons=0.161  grad=8.13
+step  1570/10000  loss=0.4813  obj=0.45426  viol_l1=2.64e-13  prox=0.215  cons=0.163  grad=8.41
+step  1580/10000  loss=0.40579  obj=0.37881  viol_l1=2.14e-13  prox=0.227  cons=0.156  grad=8.56
+step  1590/10000  loss=-0.52853  obj=-0.55666  viol_l1=3.81e-11  prox=0.23  cons=0.167  grad=13.6
+step  1600/10000  loss=-0.052801  obj=-0.079895  viol_l1=2.02e-13  prox=0.215  cons=0.164  grad=13.9
+val  step  1600/10000  n=64  gap=+2.7073e-01  |gap|=2.7073e-01  feasible=98.4%
+step  1610/10000  loss=-0.44611  obj=-0.47488  viol_l1=8.16e-11  prox=0.232  cons=0.172  grad=6.86
+step  1620/10000  loss=0.33386  obj=0.30667  viol_l1=6.81e-13  prox=0.224  cons=0.16  grad=9.04
+step  1630/10000  loss=0.37334  obj=0.34631  viol_l1=2.38e-13  prox=0.218  cons=0.161  grad=11.2
+step  1640/10000  loss=0.14672  obj=0.12162  viol_l1=1.48e-10  prox=0.214  cons=0.144  grad=14.8
+step  1650/10000  loss=0.17703  obj=0.15068  viol_l1=8.23e-11  prox=0.214  cons=0.157  grad=9.09
+step  1660/10000  loss=0.83567  obj=0.80817  viol_l1=1.97e-13  prox=0.216  cons=0.167  grad=7.85
+step  1670/10000  loss=0.13671  obj=0.10941  viol_l1=2.6e-13  prox=0.216  cons=0.165  grad=8.57
+step  1680/10000  loss=0.6755  obj=0.64818  viol_l1=5.88e-13  prox=0.22  cons=0.163  grad=11
+step  1690/10000  loss=0.060417  obj=0.034015  viol_l1=1.9e-13  prox=0.204  cons=0.162  grad=8.04
+step  1700/10000  loss=0.50655  obj=0.48016  viol_l1=1.54e-10  prox=0.208  cons=0.16  grad=10
+step  1710/10000  loss=-0.12  obj=-0.14814  viol_l1=2.1e-13  prox=0.216  cons=0.173  grad=11.5
+step  1720/10000  loss=-0.2872  obj=-0.315  viol_l1=5.64e-05  prox=0.204  cons=0.148  grad=14.5
+step  1730/10000  loss=-0.052873  obj=-0.079735  viol_l1=1.83e-12  prox=0.225  cons=0.156  grad=9.5
+step  1740/10000  loss=-0.54607  obj=-0.57186  viol_l1=2.18e-12  prox=0.219  cons=0.148  grad=7.76
+step  1750/10000  loss=1.0425  obj=1.0176  viol_l1=6.51e-11  prox=0.209  cons=0.144  grad=5.51
+step  1760/10000  loss=-0.21033  obj=-0.23434  viol_l1=4.65e-11  prox=0.2  cons=0.14  grad=6.84
+step  1770/10000  loss=-0.15308  obj=-0.18018  viol_l1=9.61e-13  prox=0.218  cons=0.162  grad=7.3
+step  1780/10000  loss=0.032758  obj=0.0066309  viol_l1=1.28e-11  prox=0.213  cons=0.155  grad=7.35
+step  1790/10000  loss=-0.20875  obj=-0.2327  viol_l1=4.51e-13  prox=0.192  cons=0.143  grad=8.9
+step  1800/10000  loss=-0.45905  obj=-0.48519  viol_l1=4.09e-11  prox=0.217  cons=0.153  grad=9.88
+val  step  1800/10000  n=64  gap=+2.2944e-01  |gap|=2.2944e-01  feasible=98.4%
+step  1810/10000  loss=-0.83388  obj=-0.85787  viol_l1=3.24e-11  prox=0.195  cons=0.142  grad=9.17
+step  1820/10000  loss=0.60434  obj=0.57677  viol_l1=4.41e-12  prox=0.217  cons=0.167  grad=11.4
+step  1830/10000  loss=-0.11115  obj=-0.13593  viol_l1=2.1e-13  prox=0.208  cons=0.144  grad=8.29
+step  1840/10000  loss=-0.18699  obj=-0.21422  viol_l1=3.95e-11  prox=0.218  cons=0.163  grad=6.52
+step  1850/10000  loss=0.66806  obj=0.59049  viol_l1=0.000995  prox=0.229  cons=0.164  grad=10.9
+step  1860/10000  loss=-0.056759  obj=-0.080902  viol_l1=4.48e-13  prox=0.199  cons=0.142  grad=4.42
+step  1870/10000  loss=-0.26206  obj=-0.28889  viol_l1=1.43e-12  prox=0.21  cons=0.163  grad=6.24
+step  1880/10000  loss=0.14478  obj=0.11992  viol_l1=1.95e-13  prox=0.203  cons=0.147  grad=10.2
+step  1890/10000  loss=0.65306  obj=0.62726  viol_l1=2.09e-13  prox=0.208  cons=0.154  grad=11.3
+step  1900/10000  loss=-1.1145  obj=-1.1395  viol_l1=2.02e-13  prox=0.199  cons=0.15  grad=10.5
+step  1910/10000  loss=0.062839  obj=0.024964  viol_l1=0.000232  prox=0.207  cons=0.159  grad=10.7
+step  1920/10000  loss=0.39669  obj=0.37044  viol_l1=2.02e-13  prox=0.212  cons=0.157  grad=13.1
+step  1930/10000  loss=0.13628  obj=0.11118  viol_l1=1.04e-10  prox=0.207  cons=0.148  grad=10.5
+step  1940/10000  loss=-0.22111  obj=-0.24862  viol_l1=6.01e-12  prox=0.219  cons=0.166  grad=12.6
+step  1950/10000  loss=-0.85455  obj=-0.87886  viol_l1=9.03e-11  prox=0.197  cons=0.145  grad=6.03
+step  1960/10000  loss=-0.31521  obj=-0.34184  viol_l1=4.42e-10  prox=0.217  cons=0.158  grad=7.68
+step  1970/10000  loss=-0.073208  obj=-0.10286  viol_l1=2.72e-12  prox=0.232  cons=0.18  grad=8.97
+step  1980/10000  loss=0.60385  obj=0.5766  viol_l1=2.75e-11  prox=0.22  cons=0.163  grad=11.3
+step  1990/10000  loss=-0.674  obj=-0.69787  viol_l1=4.26e-11  prox=0.198  cons=0.14  grad=11
+step  2000/10000  loss=-1.4241  obj=-1.4485  viol_l1=1.58e-10  prox=0.199  cons=0.145  grad=13.4
+val  step  2000/10000  n=64  gap=+2.1563e-01  |gap|=2.1563e-01  feasible=98.4%
+step  2010/10000  loss=-0.5178  obj=-0.54356  viol_l1=1.51e-12  prox=0.207  cons=0.154  grad=8.52
+step  2020/10000  loss=-0.09512  obj=-0.1211  viol_l1=5.5e-12  prox=0.203  cons=0.158  grad=10.1
+step  2030/10000  loss=0.41933  obj=0.39199  viol_l1=1.08e-12  prox=0.225  cons=0.161  grad=6.58
+step  2040/10000  loss=0.14953  obj=0.12316  viol_l1=5.5e-11  prox=0.218  cons=0.155  grad=8.46
+step  2050/10000  loss=0.29387  obj=0.24137  viol_l1=0.000517  prox=0.216  cons=0.158  grad=5.94
+step  2060/10000  loss=-0.63199  obj=-0.6596  viol_l1=2.79e-13  prox=0.227  cons=0.162  grad=15.3
+step  2070/10000  loss=-0.7317  obj=-0.76786  viol_l1=0.000237  prox=0.199  cons=0.143  grad=10.8
+step  2080/10000  loss=-0.35368  obj=-0.3803  viol_l1=5.84e-11  prox=0.222  cons=0.155  grad=11.1
+step  2090/10000  loss=-0.44577  obj=-0.47114  viol_l1=2.01e-10  prox=0.211  cons=0.148  grad=6.17
+step  2100/10000  loss=-0.13393  obj=-0.15872  viol_l1=3.26e-11  prox=0.214  cons=0.141  grad=7.01
+step  2110/10000  loss=-0.65702  obj=-0.68252  viol_l1=2.9e-13  prox=0.206  cons=0.152  grad=7.3
+step  2120/10000  loss=-0.48002  obj=-0.50705  viol_l1=2.26e-13  prox=0.217  cons=0.162  grad=6.49
+step  2130/10000  loss=0.58128  obj=0.55384  viol_l1=5.74e-11  prox=0.215  cons=0.167  grad=7.75
+step  2140/10000  loss=0.32931  obj=0.30256  viol_l1=7.33e-10  prox=0.225  cons=0.155  grad=4.99
+step  2150/10000  loss=0.21838  obj=0.19409  viol_l1=7.15e-13  prox=0.203  cons=0.141  grad=4.54
+step  2160/10000  loss=-0.082714  obj=-0.10863  viol_l1=9.78e-12  prox=0.214  cons=0.152  grad=5.07
+step  2170/10000  loss=-0.67552  obj=-0.70193  viol_l1=2.1e-13  prox=0.214  cons=0.157  grad=9.78
+step  2180/10000  loss=-0.23723  obj=-0.26173  viol_l1=2.41e-13  prox=0.218  cons=0.136  grad=3.59
+step  2190/10000  loss=0.13371  obj=0.1065  viol_l1=2.92e-10  prox=0.226  cons=0.159  grad=14.7
+step  2200/10000  loss=0.23555  obj=0.21047  viol_l1=2.01e-12  prox=0.213  cons=0.144  grad=12.5
+val  step  2200/10000  n=64  gap=+2.0168e-01  |gap|=2.0168e-01  feasible=98.4%
+step  2210/10000  loss=-1.1797  obj=-1.2042  viol_l1=2.61e-13  prox=0.2  cons=0.145  grad=10.1
+step  2220/10000  loss=-0.60094  obj=-0.6255  viol_l1=2.33e-13  prox=0.208  cons=0.142  grad=9.39
+step  2230/10000  loss=0.5632  obj=0.53772  viol_l1=1.51e-10  prox=0.219  cons=0.145  grad=8.86
+step  2240/10000  loss=-0.60058  obj=-0.62483  viol_l1=2.32e-13  prox=0.202  cons=0.142  grad=6.67
+step  2250/10000  loss=-0.14173  obj=-0.1668  viol_l1=1.66e-13  prox=0.209  cons=0.146  grad=6.94
+step  2260/10000  loss=-0.37791  obj=-0.41168  viol_l1=0.000207  prox=0.196  cons=0.136  grad=4.93
+step  2270/10000  loss=0.69851  obj=0.67319  viol_l1=4.51e-13  prox=0.206  cons=0.15  grad=5.85
+step  2280/10000  loss=0.047185  obj=0.023446  viol_l1=2.09e-13  prox=0.206  cons=0.135  grad=6.57
+step  2290/10000  loss=0.26757  obj=0.24201  viol_l1=5.24e-12  prox=0.208  cons=0.152  grad=7.46
+step  2300/10000  loss=-0.10263  obj=-0.12733  viol_l1=2e-13  prox=0.197  cons=0.148  grad=9.41
+step  2310/10000  loss=-0.052755  obj=-0.12305  viol_l1=0.000896  prox=0.207  cons=0.152  grad=17.9
+step  2320/10000  loss=0.42508  obj=0.3989  viol_l1=7.8e-13  prox=0.222  cons=0.151  grad=7.66
+step  2330/10000  loss=-0.34973  obj=-0.37445  viol_l1=9.2e-12  prox=0.205  cons=0.144  grad=7.33
+step  2340/10000  loss=1.2054  obj=1.1782  viol_l1=8.36e-11  prox=0.23  cons=0.157  grad=5.78
+step  2350/10000  loss=-0.46988  obj=-0.49635  viol_l1=2.28e-13  prox=0.213  cons=0.158  grad=3.65
+step  2360/10000  loss=-0.33744  obj=-0.36184  viol_l1=2.56e-13  prox=0.207  cons=0.14  grad=9.71
+step  2370/10000  loss=-0.33556  obj=-0.36049  viol_l1=2.19e-12  prox=0.217  cons=0.141  grad=5.54
+step  2380/10000  loss=0.42936  obj=0.40291  viol_l1=6.41e-12  prox=0.227  cons=0.151  grad=3.98
+step  2390/10000  loss=-1.0921  obj=-1.115  viol_l1=3.65e-11  prox=0.2  cons=0.13  grad=7.98
+step  2400/10000  loss=-0.038374  obj=-0.063196  viol_l1=2.46e-11  prox=0.208  cons=0.144  grad=6.84
+val  step  2400/10000  n=64  gap=+1.8583e-01  |gap|=1.8583e-01  feasible=98.4%
+step  2410/10000  loss=-0.48228  obj=-0.50564  viol_l1=7.41e-13  prox=0.195  cons=0.136  grad=5.59
+step  2420/10000  loss=-0.17329  obj=-0.19647  viol_l1=4.89e-12  prox=0.204  cons=0.13  grad=14.4
+step  2430/10000  loss=-1.707  obj=-1.7298  viol_l1=1.91e-13  prox=0.194  cons=0.132  grad=4.12
+step  2440/10000  loss=-0.45821  obj=-0.48274  viol_l1=7.01e-11  prox=0.213  cons=0.139  grad=10.3
+step  2450/10000  loss=-0.49651  obj=-0.52236  viol_l1=2.21e-10  prox=0.215  cons=0.151  grad=5.73
+step  2460/10000  loss=0.082036  obj=0.057614  viol_l1=2.25e-11  prox=0.209  cons=0.14  grad=11.4
+step  2470/10000  loss=0.36376  obj=0.33978  viol_l1=2.07e-11  prox=0.203  cons=0.138  grad=9.47
+step  2480/10000  loss=-0.20789  obj=-0.23291  viol_l1=8.19e-11  prox=0.205  cons=0.148  grad=12.3
+step  2490/10000  loss=0.35525  obj=0.33115  viol_l1=3.56e-10  prox=0.206  cons=0.138  grad=10.6
+step  2500/10000  loss=-0.76675  obj=-0.79017  viol_l1=1.9e-13  prox=0.198  cons=0.135  grad=6.26
+step  2510/10000  loss=-0.5539  obj=-0.57919  viol_l1=2.98e-11  prox=0.216  cons=0.145  grad=5.03
+step  2520/10000  loss=1.1532  obj=1.1268  viol_l1=2.34e-13  prox=0.226  cons=0.151  grad=5.84
+step  2530/10000  loss=-0.39844  obj=-0.4218  viol_l1=2.43e-13  prox=0.205  cons=0.131  grad=7.09
+step  2540/10000  loss=-0.012269  obj=-0.035427  viol_l1=1.64e-11  prox=0.194  cons=0.135  grad=11.6
+step  2550/10000  loss=-0.23668  obj=-0.26036  viol_l1=1.4e-07  prox=0.199  cons=0.137  grad=9.82
+step  2560/10000  loss=0.075628  obj=0.047387  viol_l1=7.49e-05  prox=0.214  cons=0.138  grad=7.76
+step  2570/10000  loss=0.20324  obj=0.17855  viol_l1=4.38e-11  prox=0.217  cons=0.139  grad=7.74
+step  2580/10000  loss=-0.14846  obj=-0.1728  viol_l1=2.29e-13  prox=0.21  cons=0.138  grad=8.76
+step  2590/10000  loss=-0.16242  obj=-0.18663  viol_l1=2.58e-13  prox=0.2  cons=0.142  grad=4.2
+step  2600/10000  loss=0.12599  obj=0.10233  viol_l1=5.97e-13  prox=0.198  cons=0.137  grad=5.63
+val  step  2600/10000  n=64  gap=+1.6562e-01  |gap|=1.6562e-01  feasible=98.4%
+step  2610/10000  loss=-0.88884  obj=-0.91218  viol_l1=3.86e-11  prox=0.202  cons=0.132  grad=11.6
+step  2620/10000  loss=0.4119  obj=0.38752  viol_l1=5.6e-09  prox=0.209  cons=0.14  grad=12.5
+step  2630/10000  loss=-0.89974  obj=-0.92444  viol_l1=2.2e-12  prox=0.21  cons=0.142  grad=5.9
+step  2640/10000  loss=-0.090161  obj=-0.11404  viol_l1=2.89e-13  prox=0.211  cons=0.133  grad=7.72
+step  2650/10000  loss=1.2055  obj=1.1808  viol_l1=1.94e-13  prox=0.219  cons=0.137  grad=15.5
+step  2660/10000  loss=-0.38167  obj=-0.40536  viol_l1=4.24e-13  prox=0.201  cons=0.136  grad=5.17
+step  2670/10000  loss=-0.25983  obj=-0.28878  viol_l1=6.13e-05  prox=0.218  cons=0.15  grad=11.1
+step  2680/10000  loss=-0.35461  obj=-0.37877  viol_l1=1.98e-10  prox=0.202  cons=0.141  grad=6.88
+step  2690/10000  loss=-0.015877  obj=-0.03956  viol_l1=9.54e-12  prox=0.204  cons=0.135  grad=2.71
+step  2700/10000  loss=-0.53232  obj=-0.55672  viol_l1=3.3e-12  prox=0.201  cons=0.144  grad=5.63
+step  2710/10000  loss=-0.073926  obj=-0.096588  viol_l1=5.28e-13  prox=0.195  cons=0.129  grad=6.63
+step  2720/10000  loss=-0.2477  obj=-0.27001  viol_l1=8.13e-11  prox=0.197  cons=0.125  grad=5.28
+step  2730/10000  loss=-0.68131  obj=-0.70384  viol_l1=2.1e-13  prox=0.187  cons=0.132  grad=8.16
+step  2740/10000  loss=0.32357  obj=0.30023  viol_l1=4.64e-11  prox=0.209  cons=0.129  grad=8.99
+step  2750/10000  loss=-0.25732  obj=-0.28405  viol_l1=8.22e-07  prox=0.218  cons=0.158  grad=2.38
+step  2760/10000  loss=-0.76735  obj=-0.79143  viol_l1=3.28e-08  prox=0.206  cons=0.138  grad=4.72
+step  2770/10000  loss=-2.5395e-05  obj=-0.032533  viol_l1=0.000158  prox=0.216  cons=0.138  grad=5.96
+step  2780/10000  loss=-1.5083  obj=-1.5378  viol_l1=0.000153  prox=0.2  cons=0.119  grad=4.77
+step  2790/10000  loss=-0.097603  obj=-0.12102  viol_l1=2.6e-10  prox=0.198  cons=0.135  grad=13.4
+step  2800/10000  loss=0.40032  obj=0.36352  viol_l1=0.000264  prox=0.206  cons=0.133  grad=9.32
+val  step  2800/10000  n=64  gap=+1.5521e-01  |gap|=1.5521e-01  feasible=98.4%
+step  2810/10000  loss=0.51716  obj=0.49433  viol_l1=4.08e-13  prox=0.2  cons=0.128  grad=9.64
+step  2820/10000  loss=0.023015  obj=7.3827e-05  viol_l1=2.05e-10  prox=0.198  cons=0.131  grad=15.2
+step  2830/10000  loss=-0.41186  obj=-0.43636  viol_l1=2.85e-13  prox=0.209  cons=0.14  grad=7.77
+step  2840/10000  loss=-0.67368  obj=-0.6957  viol_l1=2.12e-08  prox=0.192  cons=0.124  grad=9.08
+step  2850/10000  loss=0.56054  obj=0.53461  viol_l1=2.23e-13  prox=0.221  cons=0.149  grad=10.4
+step  2860/10000  loss=-0.46886  obj=-0.4935  viol_l1=2.14e-13  prox=0.225  cons=0.134  grad=6.51
+step  2870/10000  loss=-0.3765  obj=-0.39943  viol_l1=4.25e-12  prox=0.198  cons=0.13  grad=4.39
+step  2880/10000  loss=0.24368  obj=0.2196  viol_l1=3.82e-12  prox=0.215  cons=0.133  grad=3.09
+step  2890/10000  loss=-0.53097  obj=-0.55401  viol_l1=4.05e-11  prox=0.209  cons=0.126  grad=9.84
+step  2900/10000  loss=-0.26654  obj=-0.29035  viol_l1=2.48e-13  prox=0.198  cons=0.139  grad=6.24
+step  2910/10000  loss=-0.2454  obj=-0.26982  viol_l1=5.99e-11  prox=0.214  cons=0.137  grad=7.12
+step  2920/10000  loss=-1.0615  obj=-1.0832  viol_l1=4.17e-11  prox=0.188  cons=0.123  grad=5.25
+step  2930/10000  loss=-0.61211  obj=-0.63348  viol_l1=5.97e-11  prox=0.202  cons=0.113  grad=8.42
+step  2940/10000  loss=-1.1103  obj=-1.1342  viol_l1=2.05e-13  prox=0.211  cons=0.134  grad=8.47
+step  2950/10000  loss=0.3755  obj=0.35185  viol_l1=5.38e-13  prox=0.212  cons=0.13  grad=6.85
+step  2960/10000  loss=-0.29958  obj=-0.32327  viol_l1=3.46e-12  prox=0.207  cons=0.134  grad=3.93
+step  2970/10000  loss=0.5614  obj=0.53812  viol_l1=5.58e-10  prox=0.21  cons=0.128  grad=6.95
+step  2980/10000  loss=-0.020847  obj=-0.044151  viol_l1=1.88e-12  prox=0.209  cons=0.128  grad=6.25
+step  2990/10000  loss=-0.32343  obj=-0.34539  viol_l1=2.02e-13  prox=0.189  cons=0.125  grad=8.67
+step  3000/10000  loss=-0.19668  obj=-0.21949  viol_l1=2e-13  prox=0.209  cons=0.124  grad=4.09
+val  step  3000/10000  n=64  gap=+1.4150e-01  |gap|=1.4150e-01  feasible=98.4%
+step  3010/10000  loss=-0.21752  obj=-0.24038  viol_l1=2.11e-13  prox=0.197  cons=0.13  grad=5.88
+step  3020/10000  loss=-0.29353  obj=-0.31746  viol_l1=1.22e-11  prox=0.205  cons=0.137  grad=8.17
+step  3030/10000  loss=-0.26703  obj=-0.28762  viol_l1=4.96e-13  prox=0.193  cons=0.109  grad=10.7
+step  3040/10000  loss=0.72123  obj=0.67495  viol_l1=0.000454  prox=0.212  cons=0.13  grad=11.4
+step  3050/10000  loss=0.052397  obj=0.029106  viol_l1=1.16e-11  prox=0.199  cons=0.133  grad=5.76
+step  3060/10000  loss=0.32818  obj=0.30515  viol_l1=5.28e-11  prox=0.204  cons=0.128  grad=8.41
+step  3070/10000  loss=-0.63522  obj=-0.65643  viol_l1=4.06e-13  prox=0.192  cons=0.116  grad=6.32
+step  3080/10000  loss=-0.73685  obj=-0.75885  viol_l1=2.22e-13  prox=0.203  cons=0.119  grad=7.59
+step  3090/10000  loss=0.42833  obj=0.40344  viol_l1=3.77e-11  prox=0.208  cons=0.145  grad=9.46
+step  3100/10000  loss=-0.052255  obj=-0.077721  viol_l1=2.43e-12  prox=0.236  cons=0.137  grad=4.01
+step  3110/10000  loss=0.45214  obj=0.42846  viol_l1=1.54e-09  prox=0.208  cons=0.133  grad=6.68
+step  3120/10000  loss=-0.8802  obj=-0.90116  viol_l1=1.98e-13  prox=0.187  cons=0.116  grad=9.84
+step  3130/10000  loss=-1.3153  obj=-1.3384  viol_l1=3.51e-08  prox=0.204  cons=0.129  grad=10.8
+step  3140/10000  loss=0.36204  obj=0.30873  viol_l1=0.000605  prox=0.213  cons=0.124  grad=10.8
+step  3150/10000  loss=-0.78427  obj=-0.80807  viol_l1=1.11e-12  prox=0.208  cons=0.134  grad=9.66
+step  3160/10000  loss=-0.27771  obj=-0.30033  viol_l1=6.78e-13  prox=0.201  cons=0.126  grad=11.6
+step  3170/10000  loss=-0.47886  obj=-0.50023  viol_l1=1.99e-11  prox=0.193  cons=0.117  grad=6.55
+step  3180/10000  loss=-1.0844  obj=-1.1073  viol_l1=8.67e-11  prox=0.207  cons=0.126  grad=4.2
+step  3190/10000  loss=0.26275  obj=0.24058  viol_l1=8.46e-12  prox=0.202  cons=0.121  grad=5.72
+step  3200/10000  loss=-0.40758  obj=-0.4297  viol_l1=1.42e-11  prox=0.196  cons=0.123  grad=8.36
+val  step  3200/10000  n=64  gap=+1.3332e-01  |gap|=1.3332e-01  feasible=98.4%
+step  3210/10000  loss=-0.39637  obj=-0.41845  viol_l1=2.13e-13  prox=0.194  cons=0.124  grad=8.19
+step  3220/10000  loss=0.16145  obj=0.13846  viol_l1=1.46e-11  prox=0.205  cons=0.127  grad=7.42
+step  3230/10000  loss=0.14115  obj=0.11964  viol_l1=1.62e-10  prox=0.193  cons=0.118  grad=5.57
+step  3240/10000  loss=-0.5863  obj=-0.60831  viol_l1=8.49e-09  prox=0.207  cons=0.117  grad=4.06
+step  3250/10000  loss=0.12273  obj=0.098718  viol_l1=2.33e-13  prox=0.209  cons=0.136  grad=9.87
+step  3260/10000  loss=0.34628  obj=0.32219  viol_l1=4.98e-11  prox=0.218  cons=0.132  grad=3.97
+step  3270/10000  loss=-0.34334  obj=-0.36638  viol_l1=7.77e-11  prox=0.207  cons=0.127  grad=5.88
+step  3280/10000  loss=-0.65869  obj=-0.68137  viol_l1=2.25e-10  prox=0.2  cons=0.127  grad=5.89
+step  3290/10000  loss=0.05106  obj=0.028601  viol_l1=2.34e-11  prox=0.204  cons=0.123  grad=6.73
+step  3300/10000  loss=-0.37456  obj=-0.39773  viol_l1=2.19e-13  prox=0.199  cons=0.132  grad=5.92
+step  3310/10000  loss=-0.51528  obj=-0.5379  viol_l1=1.55e-12  prox=0.205  cons=0.124  grad=7.64
+step  3320/10000  loss=0.15844  obj=0.13349  viol_l1=2.23e-13  prox=0.219  cons=0.14  grad=12.3
+step  3330/10000  loss=0.00056257  obj=-0.022625  viol_l1=2.08e-13  prox=0.207  cons=0.128  grad=4.58
+step  3340/10000  loss=-1.8129  obj=-1.8353  viol_l1=2.26e-13  prox=0.202  cons=0.123  grad=10.3
+step  3350/10000  loss=0.10774  obj=0.085042  viol_l1=2.32e-13  prox=0.205  cons=0.125  grad=8.94
+step  3360/10000  loss=-0.44739  obj=-0.46794  viol_l1=2.26e-13  prox=0.189  cons=0.111  grad=13.4
+step  3370/10000  loss=0.48799  obj=0.46354  viol_l1=3.73e-05  prox=0.212  cons=0.12  grad=13
+step  3380/10000  loss=0.31104  obj=0.28896  viol_l1=1.76e-07  prox=0.199  cons=0.121  grad=9.94
+step  3390/10000  loss=-0.15039  obj=-0.17259  viol_l1=2.21e-13  prox=0.205  cons=0.12  grad=5.97
+step  3400/10000  loss=0.19794  obj=0.17284  viol_l1=7.16e-13  prox=0.223  cons=0.14  grad=4.89
+val  step  3400/10000  n=64  gap=+1.1798e-01  |gap|=1.1798e-01  feasible=98.4%
+step  3410/10000  loss=0.31806  obj=0.29621  viol_l1=1.9e-10  prox=0.2  cons=0.118  grad=9.2
+step  3420/10000  loss=-0.098167  obj=-0.12087  viol_l1=2.56e-13  prox=0.205  cons=0.124  grad=6.19
+step  3430/10000  loss=0.26321  obj=0.24072  viol_l1=2.09e-13  prox=0.211  cons=0.12  grad=3.61
+step  3440/10000  loss=0.38123  obj=0.35973  viol_l1=2.86e-13  prox=0.198  cons=0.116  grad=2.83
+step  3450/10000  loss=-0.10757  obj=-0.13088  viol_l1=7.01e-12  prox=0.214  cons=0.126  grad=5.6
+step  3460/10000  loss=0.15584  obj=0.11244  viol_l1=0.000394  prox=0.205  cons=0.134  grad=3.76
+step  3470/10000  loss=-0.58503  obj=-0.62255  viol_l1=0.000285  prox=0.205  cons=0.13  grad=10.2
+step  3480/10000  loss=0.60383  obj=0.58187  viol_l1=2.59e-12  prox=0.21  cons=0.115  grad=3.74
+step  3490/10000  loss=-0.80573  obj=-0.82915  viol_l1=1.47e-10  prox=0.209  cons=0.13  grad=7.87
+step  3500/10000  loss=-0.36261  obj=-0.38444  viol_l1=8.56e-13  prox=0.2  cons=0.118  grad=10.5
+step  3510/10000  loss=-0.24527  obj=-0.26708  viol_l1=1.57e-11  prox=0.199  cons=0.118  grad=3.29
+step  3520/10000  loss=0.25614  obj=0.23333  viol_l1=1.99e-13  prox=0.215  cons=0.12  grad=6.02
+step  3530/10000  loss=-0.64162  obj=-0.66423  viol_l1=3.44e-13  prox=0.214  cons=0.119  grad=5.07
+step  3540/10000  loss=-0.30298  obj=-0.32668  viol_l1=4.18e-11  prox=0.207  cons=0.134  grad=5.18
+step  3550/10000  loss=-1.3988  obj=-1.4189  viol_l1=2.09e-13  prox=0.184  cons=0.108  grad=5.7
+step  3560/10000  loss=-0.01491  obj=-0.035118  viol_l1=5.65e-08  prox=0.192  cons=0.106  grad=6.26
+step  3570/10000  loss=0.20455  obj=0.18372  viol_l1=2.22e-13  prox=0.208  cons=0.104  grad=7.09
+step  3580/10000  loss=-0.4699  obj=-0.48817  viol_l1=7.69e-12  prox=0.176  cons=0.0948  grad=11.9
+step  3590/10000  loss=-0.39962  obj=-0.42114  viol_l1=1.06e-10  prox=0.205  cons=0.113  grad=6.87
+step  3600/10000  loss=-0.10161  obj=-0.12296  viol_l1=6.29e-11  prox=0.197  cons=0.115  grad=6.6
+val  step  3600/10000  n=64  gap=+1.1969e-01  |gap|=1.1969e-01  feasible=98.4%
+step  3610/10000  loss=-0.97666  obj=-0.99774  viol_l1=1.05e-11  prox=0.192  cons=0.115  grad=4.2
+step  3620/10000  loss=-0.47633  obj=-0.49851  viol_l1=1.25e-05  prox=0.202  cons=0.115  grad=7.1
+step  3630/10000  loss=-0.58785  obj=-0.60967  viol_l1=3.96e-13  prox=0.205  cons=0.116  grad=5.06
+step  3640/10000  loss=0.46449  obj=0.44174  viol_l1=8.44e-12  prox=0.211  cons=0.122  grad=5.18
+step  3650/10000  loss=-0.31432  obj=-0.33537  viol_l1=4.06e-11  prox=0.19  cons=0.115  grad=10.1
+step  3660/10000  loss=-0.3484  obj=-0.37097  viol_l1=2.14e-13  prox=0.209  cons=0.121  grad=10.6
+step  3670/10000  loss=-0.95168  obj=-0.97408  viol_l1=2.13e-13  prox=0.202  cons=0.123  grad=10.8
+step  3680/10000  loss=0.20024  obj=0.16904  viol_l1=0.000165  prox=0.223  cons=0.118  grad=4.73
+step  3690/10000  loss=0.16101  obj=0.13827  viol_l1=4.08e-13  prox=0.215  cons=0.12  grad=7.57
+step  3700/10000  loss=-0.39996  obj=-0.42012  viol_l1=1.46e-10  prox=0.189  cons=0.107  grad=6.38
+step  3710/10000  loss=-0.86663  obj=-0.88828  viol_l1=2.18e-13  prox=0.207  cons=0.113  grad=6.94
+step  3720/10000  loss=-0.97101  obj=-0.99196  viol_l1=2.43e-11  prox=0.198  cons=0.11  grad=4
+step  3730/10000  loss=-0.36534  obj=-0.38849  viol_l1=2.82e-08  prox=0.214  cons=0.125  grad=7.01
+step  3740/10000  loss=-0.36174  obj=-0.38418  viol_l1=2.66e-13  prox=0.2  cons=0.124  grad=6.37
+step  3750/10000  loss=-0.52882  obj=-0.57308  viol_l1=0.000435  prox=0.199  cons=0.126  grad=6.48
+step  3760/10000  loss=0.059245  obj=0.037367  viol_l1=2.49e-12  prox=0.207  cons=0.115  grad=3.93
+step  3770/10000  loss=-0.54432  obj=-0.56605  viol_l1=2.86e-12  prox=0.199  cons=0.118  grad=9.92
+step  3780/10000  loss=-0.20431  obj=-0.22526  viol_l1=3.8e-12  prox=0.195  cons=0.112  grad=5.05
+step  3790/10000  loss=-1.4055  obj=-1.426  viol_l1=6.69e-12  prox=0.189  cons=0.11  grad=5.78
+step  3800/10000  loss=-0.26524  obj=-0.28612  viol_l1=6.1e-13  prox=0.204  cons=0.107  grad=6.62
+val  step  3800/10000  n=64  gap=+1.1192e-01  |gap|=1.1192e-01  feasible=98.4%
+step  3810/10000  loss=-0.26068  obj=-0.28109  viol_l1=2.24e-13  prox=0.19  cons=0.109  grad=6.41
+step  3820/10000  loss=-0.11294  obj=-0.13501  viol_l1=2.17e-13  prox=0.209  cons=0.116  grad=3.15
+step  3830/10000  loss=1.0849  obj=1.0632  viol_l1=2.55e-11  prox=0.198  cons=0.118  grad=5.62
+step  3840/10000  loss=-0.19795  obj=-0.21941  viol_l1=1.98e-13  prox=0.202  cons=0.114  grad=7.11
+step  3850/10000  loss=-1.5913  obj=-1.6095  viol_l1=2.03e-13  prox=0.168  cons=0.0983  grad=5.25
+step  3860/10000  loss=-0.3096  obj=-0.33124  viol_l1=3.55e-11  prox=0.203  cons=0.115  grad=5.84
+step  3870/10000  loss=-1.1775  obj=-1.1986  viol_l1=4.72e-11  prox=0.204  cons=0.108  grad=3.91
+step  3880/10000  loss=-0.022089  obj=-0.043949  viol_l1=2.26e-13  prox=0.197  cons=0.12  grad=5.63
+step  3890/10000  loss=-0.15325  obj=-0.17524  viol_l1=1.77e-13  prox=0.21  cons=0.115  grad=6.93
+step  3900/10000  loss=-0.033205  obj=-0.053469  viol_l1=1.45e-10  prox=0.191  cons=0.107  grad=5.74
+step  3910/10000  loss=-1.5253  obj=-1.547  viol_l1=2.05e-13  prox=0.2  cons=0.118  grad=9.15
+step  3920/10000  loss=0.10971  obj=0.088643  viol_l1=2.56e-13  prox=0.192  cons=0.115  grad=11.6
+step  3930/10000  loss=-0.22437  obj=-0.2455  viol_l1=2.19e-13  prox=0.204  cons=0.109  grad=7.98
+step  3940/10000  loss=-0.2893  obj=-0.37564  viol_l1=0.00131  prox=0.196  cons=0.11  grad=5.04
+step  3950/10000  loss=0.2415  obj=0.21019  viol_l1=0.000216  prox=0.194  cons=0.108  grad=4.85
+step  3960/10000  loss=-1.0809  obj=-1.1012  viol_l1=1.48e-12  prox=0.19  cons=0.107  grad=7.55
+step  3970/10000  loss=-0.69812  obj=-0.71915  viol_l1=1.93e-11  prox=0.2  cons=0.11  grad=6.24
+step  3980/10000  loss=-0.80286  obj=-0.82411  viol_l1=2.17e-13  prox=0.196  cons=0.114  grad=7.34
+step  3990/10000  loss=0.2152  obj=0.19528  viol_l1=3.1e-11  prox=0.206  cons=0.0959  grad=6.44
+step  4000/10000  loss=-1.3064  obj=-1.3276  viol_l1=9.19e-09  prox=0.2  cons=0.111  grad=5.7
+val  step  4000/10000  n=64  gap=+1.0777e-01  |gap|=1.0777e-01  feasible=98.4%
+step  4010/10000  loss=0.11927  obj=0.097676  viol_l1=2.57e-13  prox=0.209  cons=0.111  grad=5.15
+step  4020/10000  loss=-0.2998  obj=-0.32054  viol_l1=2.33e-13  prox=0.196  cons=0.11  grad=5.8
+step  4030/10000  loss=0.34829  obj=0.32667  viol_l1=2.8e-12  prox=0.198  cons=0.117  grad=11.4
+step  4040/10000  loss=0.68194  obj=0.66136  viol_l1=2.34e-10  prox=0.201  cons=0.105  grad=6.39
+step  4050/10000  loss=-0.36963  obj=-0.38978  viol_l1=4.55e-13  prox=0.195  cons=0.104  grad=7.27
+step  4060/10000  loss=-0.50818  obj=-0.52818  viol_l1=2.77e-13  prox=0.194  cons=0.103  grad=6.87
+step  4070/10000  loss=0.72376  obj=0.70253  viol_l1=7.45e-13  prox=0.202  cons=0.111  grad=5.36
+step  4080/10000  loss=-0.58362  obj=-0.60532  viol_l1=3.71e-11  prox=0.209  cons=0.113  grad=6.35
+step  4090/10000  loss=-0.21728  obj=-0.24167  viol_l1=7.89e-05  prox=0.193  cons=0.108  grad=5.58
+step  4100/10000  loss=-1.0304  obj=-1.0507  viol_l1=5.16e-13  prox=0.189  cons=0.109  grad=8.65
+step  4110/10000  loss=-0.51546  obj=-0.53509  viol_l1=3.4e-11  prox=0.198  cons=0.0972  grad=4.25
+step  4120/10000  loss=0.090189  obj=0.070084  viol_l1=1.83e-11  prox=0.205  cons=0.0986  grad=3.66
+step  4130/10000  loss=0.46031  obj=0.44017  viol_l1=8.6e-13  prox=0.198  cons=0.102  grad=4.09
+step  4140/10000  loss=-0.51074  obj=-0.53191  viol_l1=2.42e-10  prox=0.197  cons=0.113  grad=3.71
+step  4150/10000  loss=-1.1619  obj=-1.2366  viol_l1=0.00109  prox=0.19  cons=0.107  grad=3.92
+step  4160/10000  loss=-0.0013976  obj=-0.022151  viol_l1=9.82e-11  prox=0.205  cons=0.105  grad=13.4
+step  4170/10000  loss=0.11406  obj=0.092502  viol_l1=3.43e-11  prox=0.202  cons=0.115  grad=7.05
+step  4180/10000  loss=-0.89152  obj=-0.9109  viol_l1=1.85e-13  prox=0.188  cons=0.0997  grad=8.27
+step  4190/10000  loss=-0.80509  obj=-0.82578  viol_l1=6.85e-13  prox=0.202  cons=0.106  grad=3.7
+step  4200/10000  loss=0.044207  obj=0.02478  viol_l1=3.57e-11  prox=0.184  cons=0.102  grad=5.6
+val  step  4200/10000  n=64  gap=+1.0812e-01  |gap|=1.0812e-01  feasible=98.4%
+step  4210/10000  loss=-0.01773  obj=-0.038015  viol_l1=1.52e-12  prox=0.208  cons=0.099  grad=5.06
+step  4220/10000  loss=-0.30728  obj=-0.32696  viol_l1=2.49e-13  prox=0.2  cons=0.0969  grad=6.81
+step  4230/10000  loss=-0.97991  obj=-1.0004  viol_l1=8.44e-08  prox=0.2  cons=0.105  grad=4.35
+step  4240/10000  loss=-0.78052  obj=-0.80026  viol_l1=3.29e-13  prox=0.192  cons=0.101  grad=5.83
+step  4250/10000  loss=0.055885  obj=0.034063  viol_l1=8.97e-12  prox=0.205  cons=0.116  grad=5.04
+step  4260/10000  loss=-0.19292  obj=-0.21697  viol_l1=1.23e-12  prox=0.226  cons=0.127  grad=6.08
+step  4270/10000  loss=0.81387  obj=0.79151  viol_l1=2.57e-13  prox=0.203  cons=0.122  grad=6.5
+step  4280/10000  loss=-0.1939  obj=-0.21322  viol_l1=2.16e-13  prox=0.189  cons=0.0989  grad=6.9
+step  4290/10000  loss=0.41813  obj=0.3975  viol_l1=6.81e-07  prox=0.2  cons=0.106  grad=3.97
+step  4300/10000  loss=-1.0964  obj=-1.1168  viol_l1=4.67e-11  prox=0.2  cons=0.104  grad=4.2
+step  4310/10000  loss=-0.039363  obj=-0.059174  viol_l1=3.24e-13  prox=0.195  cons=0.101  grad=2.53
+step  4320/10000  loss=1.2891  obj=1.2691  viol_l1=2.28e-10  prox=0.2  cons=0.1  grad=3.5
+step  4330/10000  loss=0.50362  obj=0.48061  viol_l1=3.57e-11  prox=0.219  cons=0.121  grad=5.19
+step  4340/10000  loss=-0.68521  obj=-0.70705  viol_l1=1.36e-11  prox=0.207  cons=0.115  grad=4.7
+step  4350/10000  loss=-0.47092  obj=-0.49161  viol_l1=1.54e-12  prox=0.203  cons=0.105  grad=6.76
+step  4360/10000  loss=0.6124  obj=0.59197  viol_l1=6.98e-11  prox=0.201  cons=0.104  grad=9.52
+step  4370/10000  loss=-0.62846  obj=-0.64784  viol_l1=7.66e-11  prox=0.2  cons=0.0939  grad=9.27
+step  4380/10000  loss=0.6136  obj=0.57113  viol_l1=0.000428  prox=0.21  cons=0.106  grad=4.53
+step  4390/10000  loss=0.29634  obj=0.275  viol_l1=6.81e-11  prox=0.213  cons=0.107  grad=3.89
+step  4400/10000  loss=-0.51229  obj=-0.53249  viol_l1=2.21e-13  prox=0.198  cons=0.103  grad=4.26
+val  step  4400/10000  n=64  gap=+9.7668e-02  |gap|=9.7668e-02  feasible=98.4%
+step  4410/10000  loss=-0.587  obj=-0.6089  viol_l1=8.34e-10  prox=0.21  cons=0.114  grad=8.52
+step  4420/10000  loss=0.14023  obj=0.11992  viol_l1=1.05e-11  prox=0.203  cons=0.102  grad=9.89
+step  4430/10000  loss=-0.43082  obj=-0.45263  viol_l1=2.19e-13  prox=0.204  cons=0.116  grad=3.42
+step  4440/10000  loss=-0.35203  obj=-0.37184  viol_l1=1.61e-10  prox=0.187  cons=0.105  grad=6.57
+step  4450/10000  loss=-1.13  obj=-1.1494  viol_l1=4.75e-12  prox=0.193  cons=0.0979  grad=6.24
+step  4460/10000  loss=0.22745  obj=0.20719  viol_l1=2.51e-13  prox=0.2  cons=0.103  grad=5.63
+step  4470/10000  loss=0.0322  obj=0.011153  viol_l1=2.57e-13  prox=0.209  cons=0.106  grad=5.61
+step  4480/10000  loss=-0.58716  obj=-0.60648  viol_l1=2.2e-13  prox=0.194  cons=0.0965  grad=6.39
+step  4490/10000  loss=-1.1597  obj=-1.1834  viol_l1=7.58e-05  prox=0.199  cons=0.0997  grad=5.63
+step  4500/10000  loss=-1.1691  obj=-1.1886  viol_l1=2.3e-13  prox=0.197  cons=0.0967  grad=14.3
+step  4510/10000  loss=0.10962  obj=0.090191  viol_l1=1.62e-10  prox=0.196  cons=0.096  grad=8.24
+step  4520/10000  loss=-0.46096  obj=-0.47988  viol_l1=5.85e-11  prox=0.187  cons=0.0958  grad=5.53
+step  4530/10000  loss=-0.55758  obj=-0.63289  viol_l1=0.00114  prox=0.185  cons=0.0903  grad=6.33
+step  4540/10000  loss=-0.30208  obj=-0.32026  viol_l1=1.99e-13  prox=0.183  cons=0.0906  grad=9.22
+step  4550/10000  loss=-0.55936  obj=-0.57885  viol_l1=2.75e-11  prox=0.19  cons=0.0998  grad=6.69
+step  4560/10000  loss=-0.14166  obj=-0.16145  viol_l1=7.82e-08  prox=0.192  cons=0.102  grad=7.78
+step  4570/10000  loss=-1.0392  obj=-1.0755  viol_l1=0.000344  prox=0.195  cons=0.0934  grad=8.08
+step  4580/10000  loss=0.092452  obj=0.073702  viol_l1=2.82e-10  prox=0.185  cons=0.0952  grad=9.23
+step  4590/10000  loss=-0.96187  obj=-0.98282  viol_l1=2.37e-13  prox=0.207  cons=0.106  grad=4.63
+step  4600/10000  loss=0.18753  obj=0.16764  viol_l1=5.6e-13  prox=0.205  cons=0.0965  grad=4.23
+val  step  4600/10000  n=64  gap=+9.3999e-02  |gap|=9.3999e-02  feasible=98.4%
+step  4610/10000  loss=-0.57181  obj=-0.59244  viol_l1=6.12e-13  prox=0.201  cons=0.106  grad=4.28
+step  4620/10000  loss=-0.55916  obj=-0.57829  viol_l1=1.1e-11  prox=0.192  cons=0.0954  grad=5.46
+step  4630/10000  loss=-0.80524  obj=-0.8262  viol_l1=1.9e-13  prox=0.204  cons=0.107  grad=5.41
+step  4640/10000  loss=-0.28769  obj=-0.30763  viol_l1=1.41e-10  prox=0.204  cons=0.0973  grad=4.17
+step  4650/10000  loss=0.23733  obj=0.21713  viol_l1=2.02e-13  prox=0.21  cons=0.0968  grad=2.9
+step  4660/10000  loss=-0.68959  obj=-0.7091  viol_l1=9.4e-11  prox=0.193  cons=0.0984  grad=6.1
+step  4670/10000  loss=-0.81696  obj=-0.83755  viol_l1=2.92e-13  prox=0.195  cons=0.108  grad=4.88
+step  4680/10000  loss=-0.22627  obj=-0.24677  viol_l1=2.05e-13  prox=0.214  cons=0.0979  grad=3.39
+step  4690/10000  loss=-0.2933  obj=-0.31516  viol_l1=3.51e-05  prox=0.196  cons=0.103  grad=5.44
+step  4700/10000  loss=-1.3134  obj=-1.3316  viol_l1=2.23e-13  prox=0.187  cons=0.0879  grad=3.48
+step  4710/10000  loss=-0.94709  obj=-1.0242  viol_l1=0.00113  prox=0.199  cons=0.106  grad=5.42
+step  4720/10000  loss=-0.37638  obj=-0.39682  viol_l1=1.1e-12  prox=0.202  cons=0.104  grad=5.1
+step  4730/10000  loss=-0.39983  obj=-0.4181  viol_l1=1.38e-11  prox=0.185  cons=0.0901  grad=6.35
+step  4740/10000  loss=-1.2513  obj=-1.2696  viol_l1=1.49e-10  prox=0.184  cons=0.0908  grad=7.89
+step  4750/10000  loss=-0.80941  obj=-0.84435  viol_l1=0.000323  prox=0.192  cons=0.0922  grad=9.64
+step  4760/10000  loss=0.070656  obj=0.048661  viol_l1=2.45e-13  prox=0.218  cons=0.111  grad=9.47
+step  4770/10000  loss=0.23567  obj=0.21665  viol_l1=2.15e-06  prox=0.198  cons=0.0899  grad=4.36
+step  4780/10000  loss=-0.49525  obj=-0.51464  viol_l1=6.46e-11  prox=0.188  cons=0.0996  grad=5.33
+step  4790/10000  loss=-0.51326  obj=-0.53312  viol_l1=2.31e-13  prox=0.199  cons=0.0992  grad=7.97
+step  4800/10000  loss=-0.6851  obj=-0.8139  viol_l1=0.00217  prox=0.202  cons=0.101  grad=6.53
+val  step  4800/10000  n=64  gap=+9.0637e-02  |gap|=9.0637e-02  feasible=98.4%
+step  4810/10000  loss=0.84249  obj=0.82214  viol_l1=1.12e-12  prox=0.201  cons=0.103  grad=8.21
+step  4820/10000  loss=-0.27531  obj=-0.32865  viol_l1=0.000648  prox=0.21  cons=0.104  grad=4.56
+step  4830/10000  loss=-0.23649  obj=-0.25637  viol_l1=6.71e-08  prox=0.213  cons=0.0925  grad=6.95
+step  4840/10000  loss=-0.37583  obj=-0.39528  viol_l1=2.28e-13  prox=0.204  cons=0.0924  grad=2.96
+step  4850/10000  loss=0.18189  obj=0.16194  viol_l1=2.16e-13  prox=0.202  cons=0.0984  grad=4.85
+step  4860/10000  loss=-0.17342  obj=-0.19278  viol_l1=4.45e-08  prox=0.203  cons=0.0921  grad=4.3
+step  4870/10000  loss=0.51134  obj=0.4914  viol_l1=1.3e-10  prox=0.209  cons=0.0946  grad=5.47
+step  4880/10000  loss=-0.48527  obj=-0.50576  viol_l1=1.52e-10  prox=0.207  cons=0.101  grad=4.42
+step  4890/10000  loss=-0.92497  obj=-0.94532  viol_l1=8.63e-13  prox=0.205  cons=0.101  grad=5.31
+step  4900/10000  loss=0.028518  obj=0.0099558  viol_l1=1.68e-12  prox=0.196  cons=0.0874  grad=3.21
+step  4910/10000  loss=-0.24544  obj=-0.26465  viol_l1=2.47e-13  prox=0.203  cons=0.0906  grad=5.29
+step  4920/10000  loss=-0.23538  obj=-0.25551  viol_l1=5.86e-11  prox=0.203  cons=0.0996  grad=3.96
+step  4930/10000  loss=-0.22228  obj=-0.24239  viol_l1=5.78e-11  prox=0.198  cons=0.102  grad=7.49
+step  4940/10000  loss=0.083652  obj=0.063161  viol_l1=3.4e-12  prox=0.204  cons=0.103  grad=4.65
+step  4950/10000  loss=-0.63654  obj=-0.65482  viol_l1=7.25e-11  prox=0.194  cons=0.0857  grad=4.68
+step  4960/10000  loss=0.61801  obj=0.5967  viol_l1=8.5e-12  prox=0.21  cons=0.108  grad=5.16
+step  4970/10000  loss=-0.47896  obj=-0.4978  viol_l1=2.56e-12  prox=0.199  cons=0.089  grad=4.81
+step  4980/10000  loss=-0.72767  obj=-0.77143  viol_l1=0.000487  prox=0.2  cons=0.0944  grad=2.28
+step  4990/10000  loss=0.49469  obj=0.47483  viol_l1=1.1e-12  prox=0.202  cons=0.0979  grad=6.6
+step  5000/10000  loss=0.79376  obj=0.73015  viol_l1=0.000889  prox=0.207  cons=0.088  grad=4.86
+val  step  5000/10000  n=64  gap=+8.6125e-02  |gap|=8.6125e-02  feasible=98.4%
+step  5010/10000  loss=-0.50063  obj=-0.51898  viol_l1=2.13e-13  prox=0.191  cons=0.0877  grad=5
+step  5020/10000  loss=-0.094326  obj=-0.11442  viol_l1=1.29e-10  prox=0.209  cons=0.0965  grad=4.6
+step  5030/10000  loss=0.09548  obj=0.077737  viol_l1=2.73e-10  prox=0.185  cons=0.0851  grad=3.44
+step  5040/10000  loss=-0.62107  obj=-0.67736  viol_l1=0.000761  prox=0.189  cons=0.088  grad=4.41
+step  5050/10000  loss=-1.4208  obj=-1.4386  viol_l1=1.83e-11  prox=0.187  cons=0.0849  grad=4.56
+step  5060/10000  loss=-1.0281  obj=-1.0474  viol_l1=2.34e-13  prox=0.201  cons=0.0928  grad=4.1
+step  5070/10000  loss=-0.66781  obj=-0.6847  viol_l1=2.03e-13  prox=0.18  cons=0.0789  grad=7.32
+step  5080/10000  loss=0.42106  obj=0.40034  viol_l1=1.29e-12  prox=0.209  cons=0.103  grad=5.72
+step  5090/10000  loss=-0.17076  obj=-0.19046  viol_l1=7.2e-13  prox=0.199  cons=0.0974  grad=3.92
+step  5100/10000  loss=0.43735  obj=0.41757  viol_l1=1.39e-11  prox=0.208  cons=0.0938  grad=5.09
+step  5110/10000  loss=-0.2454  obj=-0.26236  viol_l1=2.49e-11  prox=0.181  cons=0.0793  grad=7.62
+step  5120/10000  loss=-0.22198  obj=-0.23846  viol_l1=8.05e-10  prox=0.175  cons=0.0772  grad=6.91
+step  5130/10000  loss=-0.61133  obj=-0.62944  viol_l1=4.01e-13  prox=0.182  cons=0.09  grad=5.44
+step  5140/10000  loss=-0.66672  obj=-0.68471  viol_l1=3.01e-12  prox=0.191  cons=0.0846  grad=4.09
+step  5150/10000  loss=-0.64933  obj=-0.66792  viol_l1=6.31e-11  prox=0.196  cons=0.088  grad=4.66
+step  5160/10000  loss=-1.0906  obj=-1.1077  viol_l1=2.26e-13  prox=0.185  cons=0.0789  grad=3.4
+step  5170/10000  loss=-0.41041  obj=-0.4272  viol_l1=8.47e-07  prox=0.177  cons=0.0789  grad=5.35
+step  5180/10000  loss=0.82084  obj=0.80253  viol_l1=7.14e-09  prox=0.185  cons=0.0905  grad=3.31
+step  5190/10000  loss=0.12742  obj=0.078577  viol_l1=0.000645  prox=0.175  cons=0.0786  grad=7.99
+step  5200/10000  loss=-0.73213  obj=-0.74948  viol_l1=2.05e-13  prox=0.184  cons=0.0817  grad=6.34
+val  step  5200/10000  n=64  gap=+7.7462e-02  |gap|=7.7462e-02  feasible=98.4%
+step  5210/10000  loss=-0.92456  obj=-0.93981  viol_l1=2.13e-08  prox=0.162  cons=0.0714  grad=4.58
+step  5220/10000  loss=-0.050257  obj=-0.06783  viol_l1=2.84e-12  prox=0.181  cons=0.0855  grad=5.6
+step  5230/10000  loss=-0.93614  obj=-0.9589  viol_l1=0.000125  prox=0.167  cons=0.0816  grad=5.92
+step  5240/10000  loss=0.43011  obj=0.41413  viol_l1=1.18e-10  prox=0.169  cons=0.0755  grad=5.44
+step  5250/10000  loss=0.55217  obj=0.53459  viol_l1=2.3e-13  prox=0.187  cons=0.0821  grad=5.17
+step  5260/10000  loss=-0.46533  obj=-0.48239  viol_l1=6.49e-12  prox=0.17  cons=0.0855  grad=4.71
+step  5270/10000  loss=0.87198  obj=0.85457  viol_l1=7.37e-11  prox=0.183  cons=0.0826  grad=2.77
+step  5280/10000  loss=0.1077  obj=0.091984  viol_l1=5.04e-12  prox=0.169  cons=0.0724  grad=7.41
+step  5290/10000  loss=-0.27322  obj=-0.29269  viol_l1=4.02e-05  prox=0.185  cons=0.0821  grad=6.72
+step  5300/10000  loss=-1.4216  obj=-1.4377  viol_l1=5.79e-09  prox=0.17  cons=0.0762  grad=8.58
+step  5310/10000  loss=-0.42774  obj=-0.4434  viol_l1=2.08e-13  prox=0.166  cons=0.0733  grad=4.69
+step  5320/10000  loss=-1.3773  obj=-1.392  viol_l1=2.33e-13  prox=0.159  cons=0.0678  grad=7.35
+step  5330/10000  loss=-0.46187  obj=-0.4774  viol_l1=1.5e-10  prox=0.159  cons=0.076  grad=5.72
+step  5340/10000  loss=-0.55721  obj=-0.57636  viol_l1=6.23e-12  prox=0.192  cons=0.0954  grad=4.26
+step  5350/10000  loss=-0.65495  obj=-0.67088  viol_l1=1.41e-12  prox=0.16  cons=0.0793  grad=4.42
+step  5360/10000  loss=-0.44827  obj=-0.46493  viol_l1=2.49e-13  prox=0.17  cons=0.0816  grad=3.86
+step  5370/10000  loss=-0.49332  obj=-0.50854  viol_l1=1.88e-13  prox=0.158  cons=0.0732  grad=7.52
+step  5380/10000  loss=0.21164  obj=0.18405  viol_l1=0.000207  prox=0.176  cons=0.0841  grad=2
+step  5390/10000  loss=0.29555  obj=0.27959  viol_l1=1.36e-11  prox=0.163  cons=0.0781  grad=2.76
+step  5400/10000  loss=-0.099674  obj=-0.11475  viol_l1=1.91e-11  prox=0.163  cons=0.0693  grad=4.36
+val  step  5400/10000  n=64  gap=+7.0968e-02  |gap|=7.0968e-02  feasible=98.4%
+step  5410/10000  loss=-0.27201  obj=-0.28803  viol_l1=4.45e-12  prox=0.17  cons=0.0755  grad=4.08
+step  5420/10000  loss=-0.45621  obj=-0.47124  viol_l1=2.9e-12  prox=0.156  cons=0.0723  grad=3.25
+step  5430/10000  loss=-0.42312  obj=-0.43864  viol_l1=2.72e-13  prox=0.16  cons=0.0751  grad=2.71
+step  5440/10000  loss=-0.67588  obj=-0.69076  viol_l1=2.45e-13  prox=0.155  cons=0.0714  grad=3.16
+step  5450/10000  loss=-0.54942  obj=-0.56419  viol_l1=5.57e-13  prox=0.148  cons=0.0735  grad=6.26
+step  5460/10000  loss=-0.88764  obj=-0.90279  viol_l1=4.51e-13  prox=0.163  cons=0.0702  grad=2.87
+step  5470/10000  loss=0.019769  obj=0.0032839  viol_l1=3.78e-10  prox=0.176  cons=0.0767  grad=5.08
+step  5480/10000  loss=-1.1411  obj=-1.1559  viol_l1=2.13e-10  prox=0.16  cons=0.0683  grad=8.72
+step  5490/10000  loss=-0.45865  obj=-0.47483  viol_l1=2.64e-13  prox=0.162  cons=0.0809  grad=5.75
+step  5500/10000  loss=-0.89685  obj=-0.91431  viol_l1=2.37e-13  prox=0.17  cons=0.0896  grad=7.89
+step  5510/10000  loss=0.015834  obj=0.00030949  viol_l1=1.11e-10  prox=0.162  cons=0.0744  grad=8.43
+step  5520/10000  loss=-0.3195  obj=-0.33627  viol_l1=4.23e-11  prox=0.176  cons=0.08  grad=5.39
+step  5530/10000  loss=-0.1407  obj=-0.15525  viol_l1=1.35e-12  prox=0.162  cons=0.0646  grad=5.91
+step  5540/10000  loss=-1.0344  obj=-1.0489  viol_l1=1.83e-10  prox=0.152  cons=0.0685  grad=4.64
+step  5550/10000  loss=0.12408  obj=0.10942  viol_l1=2.35e-13  prox=0.161  cons=0.0661  grad=7.1
+step  5560/10000  loss=-0.28915  obj=-0.30493  viol_l1=2.27e-13  prox=0.168  cons=0.074  grad=1.89
+step  5570/10000  loss=-0.14415  obj=-0.16527  viol_l1=0.000128  prox=0.156  cons=0.069  grad=4.57
+step  5580/10000  loss=-0.38049  obj=-0.39471  viol_l1=1.19e-12  prox=0.151  cons=0.0668  grad=4.28
+step  5590/10000  loss=0.29233  obj=0.27755  viol_l1=6.48e-11  prox=0.153  cons=0.0712  grad=5.56
+step  5600/10000  loss=-1.6276  obj=-1.6638  viol_l1=0.000456  prox=0.146  cons=0.0609  grad=6.81
+val  step  5600/10000  n=64  gap=+6.8678e-02  |gap|=6.8678e-02  feasible=98.4%
+step  5610/10000  loss=-0.88525  obj=-0.91345  viol_l1=0.00025  prox=0.165  cons=0.0744  grad=8.32
+step  5620/10000  loss=0.056538  obj=0.041348  viol_l1=2.2e-13  prox=0.159  cons=0.0723  grad=4.58
+step  5630/10000  loss=0.48739  obj=0.4715  viol_l1=2.14e-13  prox=0.16  cons=0.0791  grad=3.16
+step  5640/10000  loss=-1.5614  obj=-1.5763  viol_l1=2.07e-12  prox=0.161  cons=0.0677  grad=6.76
+step  5650/10000  loss=-0.87201  obj=-0.88728  viol_l1=2.02e-13  prox=0.161  cons=0.072  grad=7.09
+step  5660/10000  loss=-0.31789  obj=-0.33409  viol_l1=1.8e-10  prox=0.159  cons=0.0823  grad=3.61
+step  5670/10000  loss=-0.75026  obj=-0.76528  viol_l1=7.84e-12  prox=0.158  cons=0.0713  grad=6.28
+step  5680/10000  loss=-1.6793  obj=-1.6945  viol_l1=2.19e-13  prox=0.154  cons=0.0753  grad=8.01
+step  5690/10000  loss=-0.29214  obj=-0.30677  viol_l1=2.75e-13  prox=0.161  cons=0.0659  grad=3.9
+step  5700/10000  loss=0.23405  obj=0.21955  viol_l1=3.72e-13  prox=0.153  cons=0.0687  grad=4.7
+step  5710/10000  loss=-1.3722  obj=-1.3869  viol_l1=1.14e-12  prox=0.156  cons=0.0698  grad=4.05
+step  5720/10000  loss=-0.86764  obj=-0.88415  viol_l1=3.41e-12  prox=0.171  cons=0.0795  grad=3.14
+step  5730/10000  loss=0.64732  obj=0.63292  viol_l1=7.03e-11  prox=0.157  cons=0.0654  grad=3.59
+step  5740/10000  loss=-0.6919  obj=-0.86567  viol_l1=0.00317  prox=0.161  cons=0.0739  grad=1.77
+step  5750/10000  loss=-0.016939  obj=-0.032496  viol_l1=6.48e-13  prox=0.157  cons=0.0773  grad=3.02
+step  5760/10000  loss=-0.82655  obj=-0.84037  viol_l1=8.9e-13  prox=0.155  cons=0.0606  grad=5.4
+step  5770/10000  loss=-0.31308  obj=-0.3272  viol_l1=9.18e-10  prox=0.159  cons=0.0616  grad=2.68
+step  5780/10000  loss=-0.31381  obj=-0.32888  viol_l1=1.28e-10  prox=0.157  cons=0.0723  grad=2.88
+step  5790/10000  loss=-0.17984  obj=-0.19428  viol_l1=8.12e-13  prox=0.154  cons=0.0674  grad=5.45
+step  5800/10000  loss=0.27195  obj=0.25663  viol_l1=2e-11  prox=0.167  cons=0.07  grad=4.13
+val  step  5800/10000  n=64  gap=+6.1082e-02  |gap|=6.1082e-02  feasible=98.4%
+step  5810/10000  loss=0.51343  obj=0.49841  viol_l1=1.89e-11  prox=0.163  cons=0.0685  grad=1.9
+step  5820/10000  loss=-1.0005  obj=-1.0154  viol_l1=2.09e-13  prox=0.161  cons=0.069  grad=6.55
+step  5830/10000  loss=1.033  obj=1.0175  viol_l1=1.65e-12  prox=0.167  cons=0.0718  grad=4.41
+step  5840/10000  loss=-0.84605  obj=-0.8595  viol_l1=2.06e-13  prox=0.151  cons=0.059  grad=6.33
+step  5850/10000  loss=-1.3167  obj=-1.3311  viol_l1=2.14e-13  prox=0.153  cons=0.0683  grad=4.99
+step  5860/10000  loss=-0.39884  obj=-0.41447  viol_l1=3.57e-13  prox=0.165  cons=0.0737  grad=1.25
+step  5870/10000  loss=0.86553  obj=0.85074  viol_l1=3.38e-10  prox=0.164  cons=0.0657  grad=5.97
+step  5880/10000  loss=0.495  obj=0.48079  viol_l1=2.41e-08  prox=0.151  cons=0.0663  grad=5.03
+step  5890/10000  loss=0.11376  obj=0.068633  viol_l1=0.000604  prox=0.167  cons=0.0657  grad=6.66
+step  5900/10000  loss=-0.3086  obj=-0.32357  viol_l1=3.26e-13  prox=0.16  cons=0.0696  grad=6.35
+step  5910/10000  loss=-1.5751  obj=-1.5891  viol_l1=2.54e-13  prox=0.153  cons=0.0635  grad=4.38
+step  5920/10000  loss=-0.43845  obj=-0.46089  viol_l1=0.00018  prox=0.141  cons=0.064  grad=5.43
+step  5930/10000  loss=-1.5109  obj=-1.5236  viol_l1=1.07e-10  prox=0.139  cons=0.0569  grad=5.84
+step  5940/10000  loss=-0.9558  obj=-0.96817  viol_l1=2.23e-13  prox=0.132  cons=0.0579  grad=4.17
+step  5950/10000  loss=-0.32285  obj=-0.337  viol_l1=1.69e-10  prox=0.153  cons=0.0652  grad=3.78
+step  5960/10000  loss=-1.0051  obj=-1.0183  viol_l1=4.93e-12  prox=0.143  cons=0.0598  grad=3.28
+step  5970/10000  loss=-0.031045  obj=-0.045471  viol_l1=2.53e-13  prox=0.164  cons=0.0621  grad=3.99
+step  5980/10000  loss=0.020273  obj=0.0051545  viol_l1=2.21e-12  prox=0.16  cons=0.0714  grad=5.06
+step  5990/10000  loss=-0.57819  obj=-0.59724  viol_l1=0.000117  prox=0.146  cons=0.0589  grad=7.52
+step  6000/10000  loss=-0.50413  obj=-0.51888  viol_l1=2.15e-13  prox=0.155  cons=0.0699  grad=4.32
+val  step  6000/10000  n=64  gap=+5.7395e-02  |gap|=5.7395e-02  feasible=98.4%
+step  6010/10000  loss=0.34071  obj=0.29494  viol_l1=0.000624  prox=0.157  cons=0.0671  grad=4.26
+step  6020/10000  loss=-0.2952  obj=-0.30959  viol_l1=2.07e-10  prox=0.159  cons=0.0647  grad=4.72
+step  6030/10000  loss=-0.41541  obj=-0.42986  viol_l1=1.17e-12  prox=0.155  cons=0.0668  grad=4.94
+step  6040/10000  loss=-1.327  obj=-1.3409  viol_l1=2.42e-11  prox=0.147  cons=0.0651  grad=6.32
+step  6050/10000  loss=0.55112  obj=0.53526  viol_l1=2.07e-13  prox=0.175  cons=0.0712  grad=5.09
+step  6060/10000  loss=-0.59373  obj=-0.60629  viol_l1=4.34e-08  prox=0.142  cons=0.0549  grad=5.9
+step  6070/10000  loss=-0.45507  obj=-0.46781  viol_l1=2.22e-13  prox=0.143  cons=0.0559  grad=4.42
+step  6080/10000  loss=-1.3659  obj=-1.3796  viol_l1=2.6e-13  prox=0.148  cons=0.0627  grad=5.52
+step  6090/10000  loss=-0.778  obj=-0.79197  viol_l1=1.79e-12  prox=0.155  cons=0.0625  grad=2.97
+step  6100/10000  loss=-1.9413  obj=-1.9544  viol_l1=2.12e-13  prox=0.144  cons=0.0598  grad=5.41
+step  6110/10000  loss=0.36236  obj=0.34817  viol_l1=6.67e-12  prox=0.154  cons=0.0647  grad=3.63
+step  6120/10000  loss=-0.079351  obj=-0.092258  viol_l1=8.28e-13  prox=0.144  cons=0.0572  grad=4.97
+step  6130/10000  loss=-1.0841  obj=-1.0977  viol_l1=2e-13  prox=0.151  cons=0.0608  grad=5.01
+step  6140/10000  loss=-0.71552  obj=-0.72915  viol_l1=2.13e-13  prox=0.146  cons=0.0632  grad=4.98
+step  6150/10000  loss=-0.37598  obj=-0.38897  viol_l1=9.11e-11  prox=0.145  cons=0.0572  grad=5.22
+step  6160/10000  loss=-0.302  obj=-0.31497  viol_l1=7.79e-11  prox=0.147  cons=0.0559  grad=4.09
+step  6170/10000  loss=0.48567  obj=0.47043  viol_l1=1.14e-11  prox=0.166  cons=0.0696  grad=4.4
+step  6180/10000  loss=-0.53709  obj=-0.55058  viol_l1=2.58e-13  prox=0.144  cons=0.0628  grad=5.49
+step  6190/10000  loss=-0.28493  obj=-0.2975  viol_l1=3.09e-10  prox=0.142  cons=0.0549  grad=7.31
+step  6200/10000  loss=-0.05818  obj=-0.070866  viol_l1=1.14e-12  prox=0.15  cons=0.0516  grad=4.52
+val  step  6200/10000  n=64  gap=+6.0249e-02  |gap|=6.0249e-02  feasible=98.4%
+step  6210/10000  loss=-0.5679  obj=-0.58157  viol_l1=1.65e-09  prox=0.154  cons=0.0595  grad=2.77
+step  6220/10000  loss=-0.21528  obj=-0.22818  viol_l1=3.08e-12  prox=0.14  cons=0.0588  grad=2.18
+step  6230/10000  loss=-0.33977  obj=-0.35175  viol_l1=3.52e-11  prox=0.133  cons=0.0531  grad=2.62
+step  6240/10000  loss=0.28185  obj=0.2687  viol_l1=3.79e-13  prox=0.149  cons=0.0572  grad=3.19
+step  6250/10000  loss=0.079448  obj=0.049928  viol_l1=0.000326  prox=0.148  cons=0.0584  grad=8.36
+step  6260/10000  loss=-1.5412  obj=-1.5535  viol_l1=1.85e-13  prox=0.14  cons=0.0533  grad=7.25
+step  6270/10000  loss=0.055146  obj=0.041252  viol_l1=2.21e-13  prox=0.148  cons=0.0651  grad=6.18
+step  6280/10000  loss=-0.60274  obj=-0.61659  viol_l1=5.01e-11  prox=0.154  cons=0.0617  grad=3.44
+step  6290/10000  loss=-0.26265  obj=-0.27452  viol_l1=2.32e-13  prox=0.136  cons=0.0509  grad=9.06
+step  6300/10000  loss=-0.48757  obj=-0.50171  viol_l1=2.94e-13  prox=0.157  cons=0.063  grad=6.31
+step  6310/10000  loss=-0.042526  obj=-0.056065  viol_l1=2.08e-13  prox=0.145  cons=0.0629  grad=4.04
+step  6320/10000  loss=0.13724  obj=0.12505  viol_l1=8.33e-11  prox=0.137  cons=0.0533  grad=4.76
+step  6330/10000  loss=0.30108  obj=0.28726  viol_l1=1.97e-12  prox=0.156  cons=0.0602  grad=2.78
+step  6340/10000  loss=-1.0545  obj=-1.0671  viol_l1=8.91e-11  prox=0.15  cons=0.0511  grad=3.97
+step  6350/10000  loss=-0.39746  obj=-0.41055  viol_l1=1.28e-11  prox=0.158  cons=0.0518  grad=3.59
+step  6360/10000  loss=-0.61154  obj=-0.62339  viol_l1=9.5e-09  prox=0.144  cons=0.0465  grad=2.54
+step  6370/10000  loss=-0.4807  obj=-0.4924  viol_l1=2.23e-13  prox=0.135  cons=0.0494  grad=3.55
+step  6380/10000  loss=-1.3109  obj=-1.3222  viol_l1=2.27e-13  prox=0.132  cons=0.047  grad=2.62
+step  6390/10000  loss=-0.77913  obj=-0.80028  viol_l1=0.000157  prox=0.148  cons=0.0591  grad=4.07
+step  6400/10000  loss=-0.46383  obj=-0.47538  viol_l1=4.11e-12  prox=0.137  cons=0.0471  grad=5.19
+val  step  6400/10000  n=64  gap=+6.0996e-02  |gap|=6.0996e-02  feasible=98.4%
+step  6410/10000  loss=0.2898  obj=0.27742  viol_l1=6.97e-12  prox=0.143  cons=0.0525  grad=2.12
+step  6420/10000  loss=-0.9122  obj=-0.9251  viol_l1=2.36e-12  prox=0.141  cons=0.0584  grad=6.54
+step  6430/10000  loss=-1.1845  obj=-1.1958  viol_l1=5.85e-11  prox=0.133  cons=0.0459  grad=6.8
+step  6440/10000  loss=-0.20514  obj=-0.21711  viol_l1=1.61e-11  prox=0.138  cons=0.0507  grad=5.47
+step  6450/10000  loss=0.011927  obj=-0.0011477  viol_l1=7.81e-13  prox=0.148  cons=0.0566  grad=4.34
+step  6460/10000  loss=-0.43337  obj=-0.44483  viol_l1=3.66e-10  prox=0.13  cons=0.0495  grad=3.63
+step  6470/10000  loss=-0.37225  obj=-0.38426  viol_l1=3.01e-13  prox=0.138  cons=0.0513  grad=4.74
+step  6480/10000  loss=-0.21861  obj=-0.23122  viol_l1=7.3e-11  prox=0.144  cons=0.054  grad=5.39
+step  6490/10000  loss=-0.69878  obj=-0.7104  viol_l1=3.18e-06  prox=0.135  cons=0.0473  grad=4.22
+step  6500/10000  loss=-0.28195  obj=-0.29419  viol_l1=6.5e-11  prox=0.148  cons=0.0483  grad=3.58
+step  6510/10000  loss=-0.09178  obj=-0.17405  viol_l1=0.00142  prox=0.129  cons=0.0461  grad=5.44
+step  6520/10000  loss=-0.70387  obj=-0.71699  viol_l1=2.8e-11  prox=0.153  cons=0.0547  grad=4.1
+step  6530/10000  loss=-0.4278  obj=-0.43904  viol_l1=3.17e-13  prox=0.133  cons=0.0461  grad=3.92
+step  6540/10000  loss=-1.3059  obj=-1.3177  viol_l1=2.26e-13  prox=0.138  cons=0.0483  grad=2.3
+step  6550/10000  loss=0.27571  obj=0.26126  viol_l1=5.59e-05  prox=0.138  cons=0.0475  grad=2.47
+step  6560/10000  loss=-0.32853  obj=-0.34017  viol_l1=2.72e-13  prox=0.139  cons=0.0467  grad=4.6
+step  6570/10000  loss=-0.73491  obj=-0.74548  viol_l1=1.63e-11  prox=0.125  cons=0.0432  grad=3.66
+step  6580/10000  loss=-0.7551  obj=-0.76619  viol_l1=6.58e-11  prox=0.138  cons=0.0418  grad=2.9
+step  6590/10000  loss=0.52748  obj=0.51624  viol_l1=6.28e-12  prox=0.135  cons=0.0451  grad=3.96
+step  6600/10000  loss=-1.3218  obj=-1.3338  viol_l1=2.33e-11  prox=0.144  cons=0.0479  grad=2.75
+val  step  6600/10000  n=64  gap=+5.4167e-02  |gap|=5.4167e-02  feasible=98.4%
+step  6610/10000  loss=-1.3056  obj=-1.3169  viol_l1=1.19e-09  prox=0.132  cons=0.0467  grad=4.01
+step  6620/10000  loss=-0.1367  obj=-0.14747  viol_l1=2.32e-13  prox=0.13  cons=0.0428  grad=6.95
+step  6630/10000  loss=0.12663  obj=0.11504  viol_l1=5.69e-13  prox=0.137  cons=0.0472  grad=6.93
+step  6640/10000  loss=-0.86927  obj=-0.87954  viol_l1=1.03e-10  prox=0.121  cons=0.042  grad=3.78
+step  6650/10000  loss=-0.46427  obj=-0.47613  viol_l1=8.25e-11  prox=0.141  cons=0.0482  grad=3.7
+step  6660/10000  loss=-0.75497  obj=-0.76677  viol_l1=4.56e-11  prox=0.143  cons=0.0466  grad=4.6
+step  6670/10000  loss=-0.96336  obj=-0.97427  viol_l1=2.11e-13  prox=0.129  cons=0.0443  grad=2.63
+step  6680/10000  loss=-0.029022  obj=-0.040539  viol_l1=1.43e-12  prox=0.133  cons=0.0488  grad=4.69
+step  6690/10000  loss=-0.66325  obj=-0.67437  viol_l1=2.18e-13  prox=0.128  cons=0.0471  grad=2.02
+step  6700/10000  loss=-1.1211  obj=-1.1326  viol_l1=1.22e-11  prox=0.132  cons=0.049  grad=7.31
+step  6710/10000  loss=-0.39817  obj=-0.4099  viol_l1=1.94e-13  prox=0.141  cons=0.0467  grad=6.3
+step  6720/10000  loss=-0.46721  obj=-0.47777  viol_l1=1.5e-11  prox=0.128  cons=0.0415  grad=2.06
+step  6730/10000  loss=0.42161  obj=0.40978  viol_l1=5.45e-12  prox=0.137  cons=0.05  grad=6.69
+step  6740/10000  loss=-0.70808  obj=-0.72517  viol_l1=0.000128  prox=0.126  cons=0.0436  grad=5.3
+step  6750/10000  loss=-0.45933  obj=-0.47044  viol_l1=2.43e-13  prox=0.131  cons=0.0454  grad=7.09
+step  6760/10000  loss=-0.62423  obj=-0.63403  viol_l1=4.78e-11  prox=0.118  cons=0.0388  grad=3.08
+step  6770/10000  loss=-0.066442  obj=-0.076859  viol_l1=1.17e-11  prox=0.121  cons=0.0435  grad=2.81
+step  6780/10000  loss=0.46041  obj=0.4496  viol_l1=2.06e-11  prox=0.13  cons=0.0432  grad=2.54
+step  6790/10000  loss=-0.42453  obj=-0.43591  viol_l1=2.03e-08  prox=0.133  cons=0.0474  grad=2.45
+step  6800/10000  loss=-0.0015747  obj=-0.013034  viol_l1=1.43e-12  prox=0.133  cons=0.0483  grad=7.05
+val  step  6800/10000  n=64  gap=+5.5161e-02  |gap|=5.5161e-02  feasible=98.4%
+step  6810/10000  loss=-0.95045  obj=-0.96105  viol_l1=4.32e-11  prox=0.121  cons=0.0454  grad=3.82
+step  6820/10000  loss=-0.22289  obj=-0.23271  viol_l1=2.12e-13  prox=0.123  cons=0.0368  grad=4.32
+step  6830/10000  loss=-0.74589  obj=-0.75706  viol_l1=2.19e-13  prox=0.129  cons=0.0474  grad=2.67
+step  6840/10000  loss=0.19466  obj=0.18456  viol_l1=3.04e-13  prox=0.123  cons=0.0394  grad=3.96
+step  6850/10000  loss=-0.48825  obj=-0.49942  viol_l1=4.22e-13  prox=0.129  cons=0.0471  grad=2.77
+step  6860/10000  loss=-0.33931  obj=-0.35011  viol_l1=2.28e-13  prox=0.127  cons=0.0445  grad=5.85
+step  6870/10000  loss=-0.24196  obj=-0.25303  viol_l1=2.68e-13  prox=0.128  cons=0.0466  grad=6.11
+step  6880/10000  loss=0.32452  obj=0.2286  viol_l1=0.0017  prox=0.138  cons=0.0393  grad=1.95
+step  6890/10000  loss=1.2604  obj=1.2494  viol_l1=3.57e-11  prox=0.134  cons=0.0428  grad=2.52
+step  6900/10000  loss=-0.77341  obj=-0.78476  viol_l1=4.07e-12  prox=0.133  cons=0.0468  grad=4.2
+step  6910/10000  loss=-0.56152  obj=-0.57296  viol_l1=6.54e-12  prox=0.139  cons=0.0448  grad=6.17
+step  6920/10000  loss=-0.37113  obj=-0.38394  viol_l1=2.35e-10  prox=0.143  cons=0.0567  grad=7.42
+step  6930/10000  loss=-1.0217  obj=-1.0319  viol_l1=2.51e-13  prox=0.125  cons=0.0394  grad=2.73
+step  6940/10000  loss=-0.31987  obj=-0.33024  viol_l1=4.03e-07  prox=0.132  cons=0.0375  grad=5.3
+step  6950/10000  loss=0.083051  obj=0.072282  viol_l1=2.97e-13  prox=0.132  cons=0.0418  grad=2.66
+step  6960/10000  loss=-0.19316  obj=-0.20388  viol_l1=1.79e-11  prox=0.125  cons=0.0445  grad=3.7
+step  6970/10000  loss=0.80044  obj=0.78993  viol_l1=1.97e-13  prox=0.123  cons=0.0437  grad=1.49
+step  6980/10000  loss=-0.52132  obj=-0.53222  viol_l1=6.67e-12  prox=0.128  cons=0.0451  grad=2.7
+step  6990/10000  loss=-0.58528  obj=-0.59533  viol_l1=1.76e-10  prox=0.119  cons=0.0412  grad=3.24
+step  7000/10000  loss=-1.3471  obj=-1.3572  viol_l1=2.02e-13  prox=0.123  cons=0.0394  grad=5.48
+val  step  7000/10000  n=64  gap=+5.2452e-02  |gap|=5.2452e-02  feasible=98.4%
+step  7010/10000  loss=-0.46429  obj=-0.4742  viol_l1=7.6e-11  prox=0.119  cons=0.0394  grad=3.53
+step  7020/10000  loss=-0.19234  obj=-0.20276  viol_l1=6.17e-13  prox=0.126  cons=0.0412  grad=5.45
+step  7030/10000  loss=-0.78216  obj=-0.83004  viol_l1=0.000751  prox=0.127  cons=0.0399  grad=5.13
+step  7040/10000  loss=-0.41731  obj=-0.42936  viol_l1=2.2e-13  prox=0.139  cons=0.0508  grad=3.73
+step  7050/10000  loss=0.025122  obj=0.015471  viol_l1=2.26e-13  prox=0.117  cons=0.038  grad=4.58
+step  7060/10000  loss=-0.087681  obj=-0.099078  viol_l1=2.28e-13  prox=0.13  cons=0.049  grad=1.71
+step  7070/10000  loss=-0.7655  obj=-0.80011  viol_l1=0.000471  prox=0.127  cons=0.0472  grad=3.33
+step  7080/10000  loss=-0.68789  obj=-0.6983  viol_l1=2.79e-13  prox=0.123  cons=0.0428  grad=4.47
+step  7090/10000  loss=-0.086371  obj=-0.096752  viol_l1=4.85e-11  prox=0.119  cons=0.0442  grad=4.26
+step  7100/10000  loss=-0.42481  obj=-0.43479  viol_l1=5e-11  prox=0.119  cons=0.0405  grad=4.34
+step  7110/10000  loss=0.11994  obj=0.10999  viol_l1=3.06e-10  prox=0.117  cons=0.0411  grad=3.89
+step  7120/10000  loss=-0.063419  obj=-0.074294  viol_l1=2.9e-12  prox=0.128  cons=0.0447  grad=2.39
+step  7130/10000  loss=-1.2078  obj=-1.2175  viol_l1=5.11e-13  prox=0.112  cons=0.0407  grad=2.76
+step  7140/10000  loss=-0.12252  obj=-0.13205  viol_l1=2.14e-06  prox=0.114  cons=0.037  grad=4.98
+step  7150/10000  loss=0.019167  obj=-0.026904  viol_l1=0.000718  prox=0.119  cons=0.0422  grad=3.04
+step  7160/10000  loss=-1.1267  obj=-1.1734  viol_l1=0.000729  prox=0.123  cons=0.0414  grad=2.63
+step  7170/10000  loss=0.54658  obj=0.53714  viol_l1=2.74e-13  prox=0.112  cons=0.0382  grad=3.32
+step  7180/10000  loss=-0.5153  obj=-0.52392  viol_l1=2.12e-13  prox=0.106  cons=0.0331  grad=3.7
+step  7190/10000  loss=-1.1072  obj=-1.1168  viol_l1=1.94e-13  prox=0.112  cons=0.0402  grad=1.92
+step  7200/10000  loss=-0.50308  obj=-0.513  viol_l1=2.03e-13  prox=0.124  cons=0.0371  grad=5.27
+val  step  7200/10000  n=64  gap=+5.0782e-02  |gap|=5.0782e-02  feasible=98.4%
+step  7210/10000  loss=0.075481  obj=0.066281  viol_l1=1.64e-10  prox=0.111  cons=0.0364  grad=4.82
+step  7220/10000  loss=0.062592  obj=0.052217  viol_l1=2.85e-10  prox=0.12  cons=0.044  grad=4.84
+step  7230/10000  loss=-0.62588  obj=-0.63555  viol_l1=2.41e-13  prox=0.117  cons=0.0384  grad=5.22
+step  7240/10000  loss=-0.054863  obj=-0.064126  viol_l1=2.89e-11  prox=0.114  cons=0.0355  grad=6.59
+step  7250/10000  loss=0.23147  obj=0.22116  viol_l1=4.33e-13  prox=0.122  cons=0.0422  grad=4.18
+step  7260/10000  loss=-0.72832  obj=-0.73792  viol_l1=2.43e-13  prox=0.118  cons=0.0369  grad=2.86
+step  7270/10000  loss=-1.5443  obj=-1.5535  viol_l1=1.8e-13  prox=0.112  cons=0.0359  grad=3.63
+step  7280/10000  loss=-0.10373  obj=-0.11291  viol_l1=9.16e-12  prox=0.113  cons=0.0354  grad=3.25
+step  7290/10000  loss=-1.1437  obj=-1.1524  viol_l1=1.04e-12  prox=0.107  cons=0.0333  grad=4.73
+step  7300/10000  loss=-1.1945  obj=-1.2034  viol_l1=2.64e-11  prox=0.107  cons=0.0349  grad=3.34
+step  7310/10000  loss=0.28771  obj=0.27838  viol_l1=2.23e-13  prox=0.112  cons=0.0372  grad=2.9
+step  7320/10000  loss=-0.86526  obj=-0.87452  viol_l1=1.41e-11  prox=0.11  cons=0.0375  grad=3.85
+step  7330/10000  loss=-0.078995  obj=-0.088179  viol_l1=1.41e-11  prox=0.11  cons=0.0369  grad=2.52
+step  7340/10000  loss=0.098497  obj=0.088734  viol_l1=8.34e-13  prox=0.124  cons=0.0356  grad=2.89
+step  7350/10000  loss=-0.73709  obj=-0.74766  viol_l1=1.46e-06  prox=0.122  cons=0.044  grad=4.33
+step  7360/10000  loss=-0.19694  obj=-0.20826  viol_l1=5.42e-05  prox=0.107  cons=0.0326  grad=2.69
+step  7370/10000  loss=-1.0206  obj=-1.0292  viol_l1=1.48e-10  prox=0.106  cons=0.0321  grad=1.9
+step  7380/10000  loss=-0.55341  obj=-0.56236  viol_l1=1.17e-10  prox=0.111  cons=0.0338  grad=5.19
+step  7390/10000  loss=-0.0051566  obj=-0.014315  viol_l1=3.26e-13  prox=0.111  cons=0.036  grad=5.75
+step  7400/10000  loss=0.012291  obj=0.0034607  viol_l1=1.54e-11  prox=0.11  cons=0.0332  grad=3.87
+val  step  7400/10000  n=64  gap=+4.4375e-02  |gap|=4.4375e-02  feasible=98.4%
+step  7410/10000  loss=-0.60006  obj=-0.60919  viol_l1=1.95e-13  prox=0.11  cons=0.0364  grad=3.44
+step  7420/10000  loss=-0.76203  obj=-0.77106  viol_l1=1.9e-13  prox=0.107  cons=0.037  grad=3.77
+step  7430/10000  loss=-0.44294  obj=-0.45183  viol_l1=2.13e-13  prox=0.107  cons=0.0354  grad=6.13
+step  7440/10000  loss=0.42707  obj=0.41836  viol_l1=1.91e-13  prox=0.105  cons=0.0345  grad=3.16
+step  7450/10000  loss=-0.082171  obj=-0.090885  viol_l1=6.64e-10  prox=0.112  cons=0.0311  grad=5.47
+step  7460/10000  loss=0.14439  obj=0.13591  viol_l1=8.93e-13  prox=0.108  cons=0.0311  grad=3.45
+step  7470/10000  loss=-0.082107  obj=-0.09055  viol_l1=2.79e-12  prox=0.109  cons=0.0302  grad=2.75
+step  7480/10000  loss=-0.20752  obj=-0.21711  viol_l1=9.05e-13  prox=0.12  cons=0.036  grad=4.01
+step  7490/10000  loss=-0.46503  obj=-0.47362  viol_l1=2.18e-13  prox=0.103  cons=0.0342  grad=2.04
+step  7500/10000  loss=0.07973  obj=0.070933  viol_l1=2.15e-13  prox=0.107  cons=0.0343  grad=4.36
+step  7510/10000  loss=-0.62346  obj=-0.63154  viol_l1=3.04e-12  prox=0.103  cons=0.029  grad=3.5
+step  7520/10000  loss=-0.50607  obj=-0.51415  viol_l1=3.26e-13  prox=0.104  cons=0.0289  grad=6.84
+step  7530/10000  loss=-0.73746  obj=-0.74562  viol_l1=3.9e-11  prox=0.103  cons=0.0301  grad=2.89
+step  7540/10000  loss=-2.0678  obj=-2.0754  viol_l1=4.38e-12  prox=0.0959  cons=0.028  grad=3.46
+step  7550/10000  loss=-0.50962  obj=-0.51789  viol_l1=2.11e-13  prox=0.103  cons=0.0311  grad=3.28
+step  7560/10000  loss=-1.0181  obj=-1.0269  viol_l1=2.88e-13  prox=0.11  cons=0.0333  grad=2.65
+step  7570/10000  loss=-0.75902  obj=-0.76726  viol_l1=2.1e-13  prox=0.0995  cons=0.0326  grad=2.31
+step  7580/10000  loss=-0.65224  obj=-0.66078  viol_l1=4.78e-11  prox=0.0971  cons=0.0368  grad=3.31
+step  7590/10000  loss=0.15272  obj=0.13743  viol_l1=0.000138  prox=0.1  cons=0.034  grad=3.28
+step  7600/10000  loss=-0.37507  obj=-0.383  viol_l1=7.94e-12  prox=0.0972  cons=0.0307  grad=3.03
+val  step  7600/10000  n=64  gap=+4.1076e-02  |gap|=4.1076e-02  feasible=98.4%
+step  7610/10000  loss=-1.4487  obj=-1.4565  viol_l1=2.96e-12  prox=0.0997  cons=0.0281  grad=3.47
+step  7620/10000  loss=-0.025855  obj=-0.034334  viol_l1=1.92e-13  prox=0.108  cons=0.0308  grad=3.16
+step  7630/10000  loss=-1.0541  obj=-1.0626  viol_l1=2.56e-13  prox=0.103  cons=0.0332  grad=2.87
+step  7640/10000  loss=0.55624  obj=0.54762  viol_l1=3.81e-13  prox=0.103  cons=0.0346  grad=3.84
+step  7650/10000  loss=0.25535  obj=0.24765  viol_l1=1.06e-10  prox=0.0992  cons=0.0275  grad=1.41
+step  7660/10000  loss=-0.81888  obj=-0.82656  viol_l1=2.09e-13  prox=0.0982  cons=0.0277  grad=4.45
+step  7670/10000  loss=0.13328  obj=0.12534  viol_l1=3.04e-12  prox=0.103  cons=0.0281  grad=3.24
+step  7680/10000  loss=-0.79286  obj=-0.80217  viol_l1=3.01e-05  prox=0.0947  cons=0.0307  grad=4.19
+step  7690/10000  loss=-1.7805  obj=-1.788  viol_l1=3.54e-11  prox=0.0894  cons=0.0304  grad=2.72
+step  7700/10000  loss=-0.39321  obj=-0.4018  viol_l1=7.08e-13  prox=0.103  cons=0.0344  grad=4.11
+step  7710/10000  loss=0.46693  obj=0.45866  viol_l1=2.12e-10  prox=0.108  cons=0.0286  grad=3.03
+step  7720/10000  loss=-0.46319  obj=-0.47131  viol_l1=1.6e-11  prox=0.103  cons=0.0297  grad=2.8
+step  7730/10000  loss=-1.038  obj=-1.0464  viol_l1=7.75e-11  prox=0.101  cons=0.0337  grad=2.7
+step  7740/10000  loss=-1.0548  obj=-1.0625  viol_l1=7.87e-11  prox=0.0921  cons=0.0306  grad=4.55
+step  7750/10000  loss=-0.69807  obj=-0.70646  viol_l1=2.1e-11  prox=0.101  cons=0.0332  grad=2.09
+step  7760/10000  loss=-0.83355  obj=-0.84121  viol_l1=2.2e-13  prox=0.0984  cons=0.0274  grad=3.24
+step  7770/10000  loss=-0.18731  obj=-0.19496  viol_l1=7.94e-13  prox=0.0933  cons=0.0298  grad=3.33
+step  7780/10000  loss=0.049131  obj=0.0395  viol_l1=1.81e-05  prox=0.108  cons=0.0334  grad=3.04
+step  7790/10000  loss=-1.1351  obj=-1.1432  viol_l1=2.05e-13  prox=0.0997  cons=0.0313  grad=3.5
+step  7800/10000  loss=-1.2172  obj=-1.2244  viol_l1=5.98e-12  prox=0.0889  cons=0.0284  grad=4.43
+val  step  7800/10000  n=64  gap=+3.9392e-02  |gap|=3.9392e-02  feasible=98.4%
+step  7810/10000  loss=-0.020969  obj=-0.028878  viol_l1=4.8e-11  prox=0.101  cons=0.0287  grad=3.78
+step  7820/10000  loss=-0.37455  obj=-0.38259  viol_l1=2.71e-12  prox=0.0967  cons=0.032  grad=2.6
+step  7830/10000  loss=1.1868  obj=1.0348  viol_l1=0.00288  prox=0.0993  cons=0.0287  grad=4.37
+step  7840/10000  loss=0.39732  obj=0.38916  viol_l1=2.28e-13  prox=0.104  cons=0.0295  grad=3.42
+step  7850/10000  loss=-0.70181  obj=-0.70907  viol_l1=1.92e-13  prox=0.0871  cons=0.029  grad=2.27
+step  7860/10000  loss=0.030914  obj=0.022286  viol_l1=2.33e-13  prox=0.104  cons=0.0345  grad=4.61
+step  7870/10000  loss=-0.019113  obj=-0.027396  viol_l1=3.18e-13  prox=0.0991  cons=0.0333  grad=2.35
+step  7880/10000  loss=-0.45622  obj=-0.46392  viol_l1=2.49e-13  prox=0.0939  cons=0.03  grad=1.87
+step  7890/10000  loss=0.43165  obj=0.42386  viol_l1=2.41e-13  prox=0.0964  cons=0.0297  grad=3.87
+step  7900/10000  loss=-1.101  obj=-1.1086  viol_l1=2.15e-13  prox=0.0956  cons=0.0276  grad=4.31
+step  7910/10000  loss=-0.65991  obj=-0.66727  viol_l1=1.94e-13  prox=0.0951  cons=0.026  grad=2.38
+step  7920/10000  loss=-0.98984  obj=-0.99705  viol_l1=6.31e-13  prox=0.0874  cons=0.0285  grad=7.22
+step  7930/10000  loss=-0.011073  obj=-0.019414  viol_l1=6.32e-08  prox=0.104  cons=0.0312  grad=5.96
+step  7940/10000  loss=-1.1471  obj=-1.1547  viol_l1=1.9e-13  prox=0.0914  cons=0.0303  grad=2.1
+step  7950/10000  loss=-0.51446  obj=-0.72783  viol_l1=0.00412  prox=0.0944  cons=0.0242  grad=3.77
+step  7960/10000  loss=-0.31823  obj=-0.3264  viol_l1=2.37e-13  prox=0.0966  cons=0.0333  grad=5.03
+step  7970/10000  loss=-0.80722  obj=-0.83964  viol_l1=0.000501  prox=0.094  cons=0.0266  grad=4.08
+step  7980/10000  loss=0.12268  obj=0.11474  viol_l1=1.82e-13  prox=0.102  cons=0.0285  grad=7.79
+step  7990/10000  loss=-0.44149  obj=-0.4494  viol_l1=4.32e-12  prox=0.0984  cons=0.0299  grad=5.38
+step  8000/10000  loss=-0.38194  obj=-0.38944  viol_l1=2.1e-12  prox=0.0909  cons=0.0295  grad=5.71
+val  step  8000/10000  n=64  gap=+4.4492e-02  |gap|=4.4492e-02  feasible=98.4%
+step  8010/10000  loss=-0.12434  obj=-0.13182  viol_l1=2.31e-13  prox=0.0934  cons=0.0281  grad=3.66
+step  8020/10000  loss=-1.3889  obj=-1.3966  viol_l1=1.9e-13  prox=0.0979  cons=0.0279  grad=3.12
+step  8030/10000  loss=-1.1014  obj=-1.1083  viol_l1=2.34e-12  prox=0.0853  cons=0.0259  grad=4.3
+step  8040/10000  loss=0.42864  obj=0.42048  viol_l1=2.59e-13  prox=0.101  cons=0.0311  grad=2.42
+step  8050/10000  loss=-0.71768  obj=-0.75662  viol_l1=0.000623  prox=0.0967  cons=0.0293  grad=2.78
+step  8060/10000  loss=-1.2301  obj=-1.2372  viol_l1=2.07e-13  prox=0.0896  cons=0.0257  grad=4.01
+step  8070/10000  loss=-0.11517  obj=-0.12238  viol_l1=2.01e-12  prox=0.0898  cons=0.0272  grad=4.98
+step  8080/10000  loss=-1.1843  obj=-1.1915  viol_l1=4.2e-12  prox=0.0921  cons=0.0265  grad=3.76
+step  8090/10000  loss=-0.44716  obj=-0.45458  viol_l1=4.22e-11  prox=0.0975  cons=0.0255  grad=4.51
+step  8100/10000  loss=-0.26468  obj=-0.27234  viol_l1=4.16e-12  prox=0.0965  cons=0.0283  grad=4.47
+step  8110/10000  loss=-0.62702  obj=-0.63412  viol_l1=1.33e-11  prox=0.0896  cons=0.0261  grad=6.09
+step  8120/10000  loss=-1.2126  obj=-1.2197  viol_l1=1.95e-11  prox=0.0885  cons=0.0264  grad=5.18
+step  8130/10000  loss=-0.002871  obj=-0.011008  viol_l1=1.38e-10  prox=0.104  cons=0.0294  grad=1.77
+step  8140/10000  loss=-0.40712  obj=-0.41405  viol_l1=1.22e-08  prox=0.0898  cons=0.0244  grad=4.38
+step  8150/10000  loss=-0.65595  obj=-0.66325  viol_l1=3.39e-11  prox=0.0906  cons=0.0277  grad=3.31
+step  8160/10000  loss=0.04103  obj=0.033926  viol_l1=1.56e-11  prox=0.0908  cons=0.0257  grad=3.67
+step  8170/10000  loss=-0.70204  obj=-0.70916  viol_l1=1.95e-13  prox=0.0893  cons=0.0265  grad=2.37
+step  8180/10000  loss=0.64484  obj=0.63723  viol_l1=4.09e-11  prox=0.0974  cons=0.0274  grad=5.28
+step  8190/10000  loss=-0.39376  obj=-0.41139  viol_l1=0.000194  prox=0.0967  cons=0.0311  grad=3.07
+step  8200/10000  loss=-1.0904  obj=-1.0974  viol_l1=2.19e-13  prox=0.0899  cons=0.0252  grad=4.6
+val  step  8200/10000  n=64  gap=+3.7032e-02  |gap|=3.7032e-02  feasible=98.4%
+step  8210/10000  loss=-1.5005  obj=-1.5074  viol_l1=2.23e-13  prox=0.0896  cons=0.0243  grad=2.19
+step  8220/10000  loss=-0.006399  obj=-0.013965  viol_l1=3.47e-13  prox=0.0934  cons=0.0289  grad=1.54
+step  8230/10000  loss=-0.90608  obj=-0.91384  viol_l1=1.51e-11  prox=0.0992  cons=0.028  grad=6.14
+step  8240/10000  loss=-0.84251  obj=-0.84991  viol_l1=3.91e-11  prox=0.0903  cons=0.0289  grad=5.19
+step  8250/10000  loss=-0.62232  obj=-0.62909  viol_l1=2.06e-11  prox=0.0823  cons=0.0265  grad=2.01
+step  8260/10000  loss=0.46383  obj=0.45567  viol_l1=2.77e-12  prox=0.105  cons=0.0291  grad=2.66
+step  8270/10000  loss=0.030193  obj=0.023066  viol_l1=3.7e-10  prox=0.092  cons=0.0252  grad=2.68
+step  8280/10000  loss=-0.76699  obj=-0.77383  viol_l1=3.17e-11  prox=0.0915  cons=0.0226  grad=3.4
+step  8290/10000  loss=0.495  obj=0.46614  viol_l1=0.000429  prox=0.0969  cons=0.0257  grad=2.88
+step  8300/10000  loss=-0.23357  obj=-0.24067  viol_l1=2.07e-13  prox=0.0907  cons=0.0257  grad=5.58
+step  8310/10000  loss=-0.22152  obj=-0.2282  viol_l1=2e-13  prox=0.0866  cons=0.0235  grad=4.21
+step  8320/10000  loss=-0.33916  obj=-0.34613  viol_l1=3.68e-08  prox=0.0918  cons=0.0238  grad=2.67
+step  8330/10000  loss=-0.33831  obj=-0.34589  viol_l1=3.26e-06  prox=0.0966  cons=0.0259  grad=2.39
+step  8340/10000  loss=-0.083313  obj=-0.090839  viol_l1=1.46e-10  prox=0.0945  cons=0.028  grad=5.44
+step  8350/10000  loss=-0.025722  obj=-0.033041  viol_l1=1.88e-13  prox=0.0929  cons=0.0267  grad=5.73
+step  8360/10000  loss=-0.67863  obj=-0.68575  viol_l1=2.06e-13  prox=0.0925  cons=0.025  grad=3.46
+step  8370/10000  loss=-1.1357  obj=-1.1421  viol_l1=2.08e-13  prox=0.0801  cons=0.0237  grad=2.72
+step  8380/10000  loss=-0.55511  obj=-0.56225  viol_l1=1.38e-11  prox=0.0928  cons=0.025  grad=3.6
+step  8390/10000  loss=-0.053995  obj=-0.061275  viol_l1=1.63e-12  prox=0.0901  cons=0.0278  grad=4.23
+step  8400/10000  loss=-0.32378  obj=-0.33064  viol_l1=9.09e-07  prox=0.0844  cons=0.026  grad=3
+val  step  8400/10000  n=64  gap=+3.5148e-02  |gap|=3.5148e-02  feasible=98.4%
+step  8410/10000  loss=-0.14722  obj=-0.1544  viol_l1=1.16e-12  prox=0.0903  cons=0.0266  grad=2.77
+step  8420/10000  loss=-0.62504  obj=-0.63223  viol_l1=6.12e-11  prox=0.0903  cons=0.0267  grad=2.84
+step  8430/10000  loss=-0.8513  obj=-0.85846  viol_l1=3.89e-11  prox=0.0964  cons=0.0234  grad=3.91
+step  8440/10000  loss=-0.56657  obj=-0.57395  viol_l1=1.71e-12  prox=0.0964  cons=0.0257  grad=1.9
+step  8450/10000  loss=-0.90484  obj=-0.91146  viol_l1=2.71e-12  prox=0.0891  cons=0.0217  grad=3.14
+step  8460/10000  loss=-0.33585  obj=-0.34264  viol_l1=6.91e-11  prox=0.0888  cons=0.0235  grad=3.47
+step  8470/10000  loss=0.28468  obj=0.27809  viol_l1=2.17e-13  prox=0.0839  cons=0.0239  grad=1.72
+step  8480/10000  loss=0.13033  obj=0.12328  viol_l1=1.88e-12  prox=0.0868  cons=0.0271  grad=2.88
+step  8490/10000  loss=-0.55598  obj=-0.56205  viol_l1=1.97e-13  prox=0.0767  cons=0.0223  grad=4.33
+step  8500/10000  loss=-0.26235  obj=-0.2695  viol_l1=1.59e-10  prox=0.0898  cons=0.0265  grad=2.35
+step  8510/10000  loss=-0.36002  obj=-0.36669  viol_l1=2.04e-13  prox=0.0831  cons=0.0252  grad=3.15
+step  8520/10000  loss=-0.81615  obj=-0.8236  viol_l1=1.31e-12  prox=0.0943  cons=0.0273  grad=4.57
+step  8530/10000  loss=-0.55403  obj=-0.56479  viol_l1=7.03e-05  prox=0.0909  cons=0.027  grad=2.98
+step  8540/10000  loss=-0.44492  obj=-0.45214  viol_l1=5.09e-13  prox=0.0914  cons=0.0265  grad=3.06
+step  8550/10000  loss=-0.60728  obj=-0.61406  viol_l1=2.08e-13  prox=0.0866  cons=0.0245  grad=3
+step  8560/10000  loss=-0.021981  obj=-0.028453  viol_l1=2.22e-13  prox=0.0818  cons=0.0238  grad=2.05
+step  8570/10000  loss=-0.24003  obj=-0.24713  viol_l1=2.69e-11  prox=0.0896  cons=0.0263  grad=2.6
+step  8580/10000  loss=-0.45815  obj=-0.46462  viol_l1=2.13e-13  prox=0.0822  cons=0.0236  grad=2.8
+step  8590/10000  loss=0.08772  obj=0.080536  viol_l1=2.09e-13  prox=0.0883  cons=0.0277  grad=2.32
+step  8600/10000  loss=-1.2457  obj=-1.2675  viol_l1=0.000304  prox=0.085  cons=0.0235  grad=2.89
+val  step  8600/10000  n=64  gap=+3.4575e-02  |gap|=3.4575e-02  feasible=98.4%
+step  8610/10000  loss=-0.20873  obj=-0.32708  viol_l1=0.00224  prox=0.085  cons=0.0224  grad=7.24
+step  8620/10000  loss=-0.45193  obj=-0.45859  viol_l1=4.67e-11  prox=0.0859  cons=0.0236  grad=2.58
+step  8630/10000  loss=-0.34223  obj=-0.34962  viol_l1=1.17e-11  prox=0.0938  cons=0.0271  grad=2.51
+step  8640/10000  loss=0.24421  obj=0.23779  viol_l1=2.95e-13  prox=0.0867  cons=0.0209  grad=4.88
+step  8650/10000  loss=-0.41734  obj=-0.42372  viol_l1=8.17e-08  prox=0.0846  cons=0.0215  grad=3.02
+step  8660/10000  loss=-1.5396  obj=-1.5458  viol_l1=2.73e-13  prox=0.0791  cons=0.0232  grad=2.93
+step  8670/10000  loss=-0.43353  obj=-0.43992  viol_l1=1.78e-13  prox=0.0813  cons=0.0232  grad=3.63
+step  8680/10000  loss=-1.1511  obj=-1.189  viol_l1=0.000617  prox=0.0873  cons=0.0275  grad=2.78
+step  8690/10000  loss=1.037  obj=1.0302  viol_l1=3.18e-10  prox=0.0917  cons=0.0222  grad=3.8
+step  8700/10000  loss=0.5296  obj=0.52274  viol_l1=4.49e-12  prox=0.0851  cons=0.026  grad=3.48
+step  8710/10000  loss=-0.67368  obj=-0.74423  viol_l1=0.00128  prox=0.0864  cons=0.0235  grad=3.1
+step  8720/10000  loss=-0.72969  obj=-0.73585  viol_l1=2.39e-13  prox=0.0805  cons=0.0213  grad=4.41
+step  8730/10000  loss=-0.31761  obj=-0.3286  viol_l1=7.79e-05  prox=0.0904  cons=0.0258  grad=3.43
+step  8740/10000  loss=-0.11894  obj=-0.12574  viol_l1=2.37e-11  prox=0.0878  cons=0.024  grad=4.61
+step  8750/10000  loss=-0.45693  obj=-0.46392  viol_l1=2.64e-11  prox=0.0889  cons=0.0255  grad=5.98
+step  8760/10000  loss=-0.28507  obj=-0.29189  viol_l1=2.16e-13  prox=0.0912  cons=0.0226  grad=2.49
+step  8770/10000  loss=-0.98239  obj=-0.98883  viol_l1=2.18e-12  prox=0.0824  cons=0.0233  grad=2.97
+step  8780/10000  loss=-0.64714  obj=-0.65383  viol_l1=3.12e-13  prox=0.0852  cons=0.0242  grad=3.13
+step  8790/10000  loss=0.20912  obj=0.20259  viol_l1=3.41e-13  prox=0.0859  cons=0.0224  grad=2.97
+step  8800/10000  loss=-0.50548  obj=-0.5123  viol_l1=2.2e-13  prox=0.0853  cons=0.0255  grad=3.13
+val  step  8800/10000  n=64  gap=+3.3714e-02  |gap|=3.3714e-02  feasible=98.4%
+step  8810/10000  loss=-1.3085  obj=-1.315  viol_l1=2.81e-12  prox=0.0797  cons=0.0249  grad=3.18
+step  8820/10000  loss=-1.802  obj=-1.8085  viol_l1=2.24e-13  prox=0.0856  cons=0.0221  grad=3.8
+step  8830/10000  loss=-1.0679  obj=-1.0744  viol_l1=4.25e-10  prox=0.0822  cons=0.0243  grad=3
+step  8840/10000  loss=-0.33814  obj=-0.34482  viol_l1=2.42e-13  prox=0.0846  cons=0.0245  grad=3.43
+step  8850/10000  loss=-1.8877  obj=-1.8935  viol_l1=1.75e-13  prox=0.0742  cons=0.0207  grad=2.84
+step  8860/10000  loss=-1.0891  obj=-1.0956  viol_l1=2.49e-13  prox=0.0881  cons=0.0212  grad=2.85
+step  8870/10000  loss=-1.0247  obj=-1.0315  viol_l1=2.01e-10  prox=0.0881  cons=0.0246  grad=2.75
+step  8880/10000  loss=-0.54929  obj=-0.55554  viol_l1=2.03e-13  prox=0.0809  cons=0.0221  grad=3.51
+step  8890/10000  loss=-1.1028  obj=-1.1089  viol_l1=1.68e-12  prox=0.0798  cons=0.0211  grad=2.01
+step  8900/10000  loss=-0.46159  obj=-0.46795  viol_l1=1.28e-08  prox=0.0831  cons=0.0221  grad=1.93
+step  8910/10000  loss=-1.6962  obj=-1.7022  viol_l1=2.11e-13  prox=0.0779  cons=0.0211  grad=3.24
+step  8920/10000  loss=-0.03949  obj=-0.045903  viol_l1=2.7e-13  prox=0.0853  cons=0.0215  grad=2.38
+step  8930/10000  loss=-0.72546  obj=-0.73214  viol_l1=1.13e-09  prox=0.0837  cons=0.0249  grad=3.38
+step  8940/10000  loss=-0.11371  obj=-0.12012  viol_l1=2.5e-11  prox=0.0837  cons=0.0223  grad=2.46
+step  8950/10000  loss=0.19661  obj=0.18955  viol_l1=6.44e-13  prox=0.0904  cons=0.0254  grad=1.69
+step  8960/10000  loss=-0.69974  obj=-0.70602  viol_l1=4.6e-11  prox=0.0774  cons=0.0241  grad=3.32
+step  8970/10000  loss=-0.35041  obj=-0.35684  viol_l1=2.3e-13  prox=0.0829  cons=0.0229  grad=4.68
+step  8980/10000  loss=-1.3482  obj=-1.3543  viol_l1=1.98e-13  prox=0.0774  cons=0.0221  grad=2.48
+step  8990/10000  loss=-0.53169  obj=-0.53803  viol_l1=7.27e-11  prox=0.0799  cons=0.0234  grad=2.76
+step  9000/10000  loss=0.51056  obj=0.50407  viol_l1=7.97e-11  prox=0.0842  cons=0.0228  grad=5.95
+val  step  9000/10000  n=64  gap=+3.7262e-02  |gap|=3.7262e-02  feasible=98.4%
+step  9010/10000  loss=-0.037243  obj=-0.043675  viol_l1=4.05e-13  prox=0.0835  cons=0.0226  grad=3.53
+step  9020/10000  loss=-0.81588  obj=-0.82253  viol_l1=8.94e-11  prox=0.0828  cons=0.0251  grad=5.72
+step  9030/10000  loss=-0.099285  obj=-0.10558  viol_l1=4.26e-07  prox=0.079  cons=0.0233  grad=3.6
+step  9040/10000  loss=-2.0187  obj=-2.025  viol_l1=1.33e-11  prox=0.0804  cons=0.0233  grad=2.27
+step  9050/10000  loss=-1.1238  obj=-1.1304  viol_l1=4.2e-12  prox=0.0861  cons=0.0232  grad=4.29
+step  9060/10000  loss=0.040888  obj=0.034039  viol_l1=2.43e-13  prox=0.0917  cons=0.0226  grad=6.51
+step  9070/10000  loss=-0.95962  obj=-0.96615  viol_l1=4.28e-12  prox=0.0833  cons=0.0236  grad=2.81
+step  9080/10000  loss=-1.1446  obj=-1.1506  viol_l1=4.68e-11  prox=0.0759  cons=0.0222  grad=3.17
+step  9090/10000  loss=-0.75265  obj=-0.75964  viol_l1=1.77e-06  prox=0.092  cons=0.0231  grad=1.63
+step  9100/10000  loss=0.35072  obj=0.32441  viol_l1=0.000391  prox=0.0888  cons=0.0231  grad=6.78
+step  9110/10000  loss=0.038345  obj=0.031591  viol_l1=2.2e-12  prox=0.0894  cons=0.0228  grad=2.73
+step  9120/10000  loss=-0.12306  obj=-0.12948  viol_l1=1.02e-10  prox=0.0816  cons=0.0234  grad=4.05
+step  9130/10000  loss=-0.83047  obj=-0.9657  viol_l1=0.00258  prox=0.0815  cons=0.0197  grad=3.86
+step  9140/10000  loss=-0.41152  obj=-0.41799  viol_l1=3.11e-13  prox=0.0855  cons=0.0219  grad=3.2
+step  9150/10000  loss=-0.44214  obj=-0.44867  viol_l1=1.72e-06  prox=0.0836  cons=0.0226  grad=4.13
+step  9160/10000  loss=0.35798  obj=0.18936  viol_l1=0.00324  prox=0.0921  cons=0.0223  grad=3.21
+step  9170/10000  loss=-0.19607  obj=-0.20207  viol_l1=2.33e-13  prox=0.0801  cons=0.02  grad=5.43
+step  9180/10000  loss=-0.39625  obj=-0.40223  viol_l1=3.87e-11  prox=0.0744  cons=0.0226  grad=3.78
+step  9190/10000  loss=-1.0021  obj=-1.0078  viol_l1=1.8e-13  prox=0.0743  cons=0.0197  grad=2.15
+step  9200/10000  loss=-0.99908  obj=-1.0052  viol_l1=2.1e-13  prox=0.0792  cons=0.0212  grad=2.82
+val  step  9200/10000  n=64  gap=+3.1897e-02  |gap|=3.1897e-02  feasible=98.4%
+step  9210/10000  loss=-0.76372  obj=-0.76986  viol_l1=2.98e-10  prox=0.0765  cons=0.0232  grad=4.22
+step  9220/10000  loss=-1.0107  obj=-1.0171  viol_l1=2.48e-13  prox=0.0783  cons=0.0242  grad=3.53
+step  9230/10000  loss=-1.5479  obj=-1.5536  viol_l1=2.15e-13  prox=0.0743  cons=0.0202  grad=1.91
+step  9240/10000  loss=-0.15575  obj=-0.16233  viol_l1=1.91e-13  prox=0.0812  cons=0.0253  grad=4.01
+step  9250/10000  loss=-1.2158  obj=-1.222  viol_l1=2.35e-11  prox=0.0853  cons=0.0195  grad=2.66
+step  9260/10000  loss=-0.70468  obj=-0.71085  viol_l1=2.41e-13  prox=0.0792  cons=0.0221  grad=2.07
+step  9270/10000  loss=-0.20677  obj=-0.21339  viol_l1=1.93e-13  prox=0.0838  cons=0.0243  grad=3.15
+step  9280/10000  loss=-0.22976  obj=-0.23574  viol_l1=2e-13  prox=0.0797  cons=0.02  grad=3.43
+step  9290/10000  loss=-0.70958  obj=-0.71557  viol_l1=2.67e-13  prox=0.0769  cons=0.0214  grad=4.5
+step  9300/10000  loss=-1.5351  obj=-1.5408  viol_l1=5.37e-13  prox=0.0756  cons=0.0194  grad=4.26
+step  9310/10000  loss=-0.76736  obj=-0.77352  viol_l1=1.15e-06  prox=0.0767  cons=0.0227  grad=3.8
+step  9320/10000  loss=-1.9439  obj=-1.9499  viol_l1=2.59e-13  prox=0.0812  cons=0.02  grad=3.3
+step  9330/10000  loss=-1.3658  obj=-1.3718  viol_l1=2.07e-13  prox=0.0759  cons=0.022  grad=1.65
+step  9340/10000  loss=0.30623  obj=0.29964  viol_l1=2.89e-13  prox=0.0856  cons=0.023  grad=3.26
+step  9350/10000  loss=-0.93827  obj=-0.94394  viol_l1=1.2e-11  prox=0.0761  cons=0.0186  grad=3.74
+step  9360/10000  loss=0.31809  obj=0.31153  viol_l1=9.85e-12  prox=0.0866  cons=0.0223  grad=3.67
+step  9370/10000  loss=-0.52709  obj=-0.53306  viol_l1=2.03e-13  prox=0.0776  cons=0.0209  grad=2
+step  9380/10000  loss=-0.093954  obj=-0.10032  viol_l1=3.31e-11  prox=0.0821  cons=0.0226  grad=3.5
+step  9390/10000  loss=-1.2349  obj=-1.2408  viol_l1=4.78e-12  prox=0.0764  cons=0.0211  grad=2.4
+step  9400/10000  loss=-0.86725  obj=-0.87351  viol_l1=3.21e-13  prox=0.0835  cons=0.0208  grad=5.61
+val  step  9400/10000  n=64  gap=+3.5830e-02  |gap|=3.5830e-02  feasible=98.4%
+step  9410/10000  loss=-1.3288  obj=-1.3346  viol_l1=2.13e-13  prox=0.0759  cons=0.0199  grad=4.89
+step  9420/10000  loss=-0.086329  obj=-0.093145  viol_l1=9.79e-06  prox=0.0804  cons=0.0231  grad=1.54
+step  9430/10000  loss=1.138  obj=1.1311  viol_l1=1.78e-11  prox=0.0904  cons=0.0231  grad=4.66
+step  9440/10000  loss=-0.51088  obj=-0.51754  viol_l1=2.26e-13  prox=0.0847  cons=0.0242  grad=3.11
+step  9450/10000  loss=-0.55875  obj=-0.57708  viol_l1=0.000255  prox=0.0737  cons=0.0189  grad=4.38
+step  9460/10000  loss=0.1279  obj=-0.083468  viol_l1=0.00409  prox=0.088  cons=0.0232  grad=4.59
+step  9470/10000  loss=-0.12602  obj=-0.13272  viol_l1=6.53e-13  prox=0.0891  cons=0.0224  grad=3.13
+step  9480/10000  loss=-0.63617  obj=-0.64183  viol_l1=5.85e-12  prox=0.0739  cons=0.0197  grad=2.8
+step  9490/10000  loss=-0.0353  obj=-0.04152  viol_l1=4.39e-10  prox=0.0866  cons=0.0189  grad=2.07
+step  9500/10000  loss=-0.22605  obj=-0.23213  viol_l1=2.29e-13  prox=0.0797  cons=0.0209  grad=1.62
+step  9510/10000  loss=-0.073741  obj=-0.079929  viol_l1=4.29e-13  prox=0.0845  cons=0.0197  grad=2.42
+step  9520/10000  loss=-0.44083  obj=-0.44695  viol_l1=7.37e-11  prox=0.0749  cons=0.0238  grad=2.33
+step  9530/10000  loss=-1.0981  obj=-1.1035  viol_l1=1.83e-13  prox=0.072  cons=0.0181  grad=3.35
+step  9540/10000  loss=-0.37394  obj=-0.3797  viol_l1=1.85e-12  prox=0.0768  cons=0.0192  grad=4.12
+step  9550/10000  loss=-0.22686  obj=-0.23325  viol_l1=2.22e-13  prox=0.0824  cons=0.0227  grad=2.1
+step  9560/10000  loss=-1.205  obj=-1.2114  viol_l1=2.33e-11  prox=0.0806  cons=0.023  grad=3.64
+step  9570/10000  loss=-1.5758  obj=-1.5841  viol_l1=5.1e-05  prox=0.0758  cons=0.0195  grad=3.03
+step  9580/10000  loss=0.28317  obj=0.27658  viol_l1=4.54e-13  prox=0.0844  cons=0.0237  grad=2.3
+step  9590/10000  loss=0.42192  obj=0.41556  viol_l1=2.17e-13  prox=0.0872  cons=0.02  grad=3.26
+step  9600/10000  loss=-0.7817  obj=-0.78784  viol_l1=4.36e-12  prox=0.0778  cons=0.0225  grad=4.07
+val  step  9600/10000  n=64  gap=+3.3425e-02  |gap|=3.3425e-02  feasible=98.4%
+step  9610/10000  loss=-0.68748  obj=-0.69354  viol_l1=2.07e-13  prox=0.0788  cons=0.0211  grad=2.75
+step  9620/10000  loss=-1.1719  obj=-1.1774  viol_l1=3.02e-12  prox=0.075  cons=0.0182  grad=2.22
+step  9630/10000  loss=-0.8233  obj=-0.82901  viol_l1=1.98e-13  prox=0.077  cons=0.0186  grad=3.42
+step  9640/10000  loss=-2.0527  obj=-2.0587  viol_l1=2.07e-13  prox=0.08  cons=0.0207  grad=3.23
+step  9650/10000  loss=-0.088717  obj=-0.094792  viol_l1=2.33e-13  prox=0.0802  cons=0.0207  grad=4.23
+step  9660/10000  loss=-0.91859  obj=-0.92447  viol_l1=5.34e-13  prox=0.0776  cons=0.02  grad=2.98
+step  9670/10000  loss=-0.75919  obj=-0.77247  viol_l1=0.000147  prox=0.0803  cons=0.0194  grad=2.51
+step  9680/10000  loss=-0.9039  obj=-0.90977  viol_l1=2.2e-13  prox=0.0735  cons=0.0219  grad=4.37
+step  9690/10000  loss=-1.4279  obj=-1.4333  viol_l1=2.34e-11  prox=0.0715  cons=0.0176  grad=3.18
+step  9700/10000  loss=0.18219  obj=0.17642  viol_l1=2.18e-10  prox=0.0754  cons=0.02  grad=2.47
+step  9710/10000  loss=-0.2284  obj=-0.2352  viol_l1=1.98e-13  prox=0.0871  cons=0.0245  grad=4.49
+step  9720/10000  loss=0.021238  obj=0.015489  viol_l1=1.85e-13  prox=0.0776  cons=0.0187  grad=4.18
+step  9730/10000  loss=-0.18359  obj=-0.18951  viol_l1=6.4e-13  prox=0.0769  cons=0.0207  grad=4.28
+step  9740/10000  loss=0.12018  obj=0.1138  viol_l1=4.88e-11  prox=0.085  cons=0.0214  grad=2.59
+step  9750/10000  loss=-1.2359  obj=-1.2418  viol_l1=2.22e-12  prox=0.0735  cons=0.0218  grad=4.72
+step  9760/10000  loss=-0.34743  obj=-0.35319  viol_l1=7.91e-11  prox=0.0749  cons=0.0201  grad=3.62
+step  9770/10000  loss=-1.3877  obj=-1.3935  viol_l1=6.84e-12  prox=0.0706  cons=0.0227  grad=3.96
+step  9780/10000  loss=-0.76902  obj=-0.77526  viol_l1=9.57e-11  prox=0.0832  cons=0.0209  grad=1.68
+step  9790/10000  loss=-1.148  obj=-1.1537  viol_l1=3.8e-11  prox=0.0742  cons=0.0204  grad=1.89
+step  9800/10000  loss=0.83654  obj=0.83053  viol_l1=7.31e-11  prox=0.0859  cons=0.0171  grad=3.83
+val  step  9800/10000  n=64  gap=+2.9003e-02  |gap|=2.9003e-02  feasible=98.4%
+step  9810/10000  loss=-0.32663  obj=-0.33283  viol_l1=2.28e-11  prox=0.0836  cons=0.0203  grad=3.6
+step  9820/10000  loss=-1.052  obj=-1.058  viol_l1=2.52e-12  prox=0.0814  cons=0.0193  grad=3.05
+step  9830/10000  loss=-0.91209  obj=-0.91753  viol_l1=1.37e-11  prox=0.074  cons=0.0173  grad=4.47
+step  9840/10000  loss=-0.9908  obj=-0.9965  viol_l1=1.94e-13  prox=0.0771  cons=0.0184  grad=8.88
+step  9850/10000  loss=-1.0757  obj=-1.0819  viol_l1=2.77e-06  prox=0.08  cons=0.02  grad=2.75
+step  9860/10000  loss=-0.017458  obj=-0.023743  viol_l1=1.4e-12  prox=0.0859  cons=0.0199  grad=3.4
+step  9870/10000  loss=0.00338  obj=-0.0027697  viol_l1=3.44e-12  prox=0.0821  cons=0.0204  grad=2.97
+step  9880/10000  loss=-0.7481  obj=-0.77138  viol_l1=0.000335  prox=0.0866  cons=0.0219  grad=2.36
+step  9890/10000  loss=-1.1996  obj=-1.2058  viol_l1=2.13e-13  prox=0.0827  cons=0.0202  grad=2.39
+step  9900/10000  loss=-0.88643  obj=-0.99688  viol_l1=0.0021  prox=0.0709  cons=0.0174  grad=3.98
+step  9910/10000  loss=-1.2672  obj=-1.2729  viol_l1=2.08e-13  prox=0.0738  cons=0.0194  grad=5.26
+step  9920/10000  loss=0.052008  obj=0.046048  viol_l1=5.99e-08  prox=0.0805  cons=0.0193  grad=1.91
+step  9930/10000  loss=0.3621  obj=0.35555  viol_l1=4.42e-11  prox=0.089  cons=0.021  grad=3.56
+step  9940/10000  loss=-0.7858  obj=-0.79208  viol_l1=1.87e-08  prox=0.0797  cons=0.023  grad=3.42
+step  9950/10000  loss=0.10383  obj=0.097923  viol_l1=5.09e-13  prox=0.0782  cons=0.02  grad=2.08
+step  9960/10000  loss=0.18807  obj=0.18205  viol_l1=2.22e-13  prox=0.0823  cons=0.0191  grad=3.02
+step  9970/10000  loss=-1.0226  obj=-1.0283  viol_l1=1.55e-12  prox=0.0762  cons=0.0188  grad=2.47
+step  9980/10000  loss=0.87236  obj=0.8659  viol_l1=6.12e-13  prox=0.0887  cons=0.0202  grad=4.11
+step  9990/10000  loss=0.49135  obj=0.48502  viol_l1=9.12e-12  prox=0.0816  cons=0.0225  grad=4.72
+step 10000/10000  loss=-0.96591  obj=-0.97137  viol_l1=1.65e-13  prox=0.0711  cons=0.019  grad=3.09
+val  step 10000/10000  n=64  gap=+2.9265e-02  |gap|=2.9265e-02  feasible=98.4%
+wrote results/consistency/D/proposed/multiperiod/tiny_socp/seed_0/models/last
+
+test datasets/multiperiod/tiny_socp/data_test.h5  n=500
+  batch_size=1
+    Samples: 500 (500 labeled) | Batch size: 1 | Num batches: 500
+    Per sample: NN 1.681e-03s | DR 4.184e-03s | NN+DR 5.864e-03s
+    Feasible: 100.0% | Max violation mean 1.510e-11, max 4.356e-09 (ineq 4.4e-09, eq 4.3e-14, box 5.3e-10, cone 5.3e-10)
+    Cost -0.431773 vs Gurobi -0.505476 | Gap +3.3684e-02 (|gap| 3.3684e-02, max +2.4959e-01, feasible rows +3.3684e-02)
+    x vs x*: L1 3.808e-02, L2 5.125e-01, Linf max 9.484e-01
+    Speedup (NN+DR) 1.23x | NN only 4.35x | Gurobi total 3.5864s vs prediction 2.9322s
+    Summary results saved to results/consistency/D/proposed/multiperiod/tiny_socp/seed_0/testing/test/testing_results_batch_1.json
+    Per-batch details saved to results/consistency/D/proposed/multiperiod/tiny_socp/seed_0/testing/test/testing_batch_details_batch_1.json
+test datasets/multiperiod/tiny_socp_longer/data_val.h5  n=500  T=13..20  n_iter=150  device=cuda:0
+  batch_size=64
+    Samples: 500 (500 labeled) | Batch size: 64 | Num batches: 8
+    Per sample: NN 2.820e-05s | DR 1.435e-04s | NN+DR 1.717e-04s
+    Feasible: 99.8% | Max violation mean 1.850e-07, max 9.250e-05 (ineq 9.3e-05, eq 4.3e-14, box 1.2e-06, cone 1.2e-06)
+    Cost -2.390332 vs Gurobi -2.533905 | Gap +4.8907e-02 (|gap| 4.8907e-02, max +2.8496e-01, feasible rows +4.8825e-02)
+    x vs x*: L1 3.962e-02, L2 7.309e-01, Linf max 1.222e+00
+    Speedup (NN+DR) 108.58x | NN only 681.05x | Gurobi total 9.2830s vs prediction 0.0859s
+    Summary results saved to /orcd/pool/004/hoangh/Projects/consistent_mp_opt/results/consistency/D/proposed/multiperiod/tiny_socp/seed_0/testing/tiny_socp_longer_val/testing_results_batch_64.json

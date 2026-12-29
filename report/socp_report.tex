@@ -197,51 +197,7 @@ H & Consistency + chunk objective & raw & 1 & 1 & 0.51 &    & 1.18 & \\
   \item \textbf{The chunk objective (H) does not help.} Its long gap is higher than for B and F, with a worst instance of $46\pp$, but this is one seed. The job also took about $40\pp$ longer than F (7.5 against 5.4 minutes) because of the second projection.
 \end{itemize}
 
-\smallskip\noindent
-A likely reason that consistency adds so little, not yet tested, is that a chunk is never longer than the horizons already in the training set, so it carries little information about longer problems.
-
-\subsection{Earlier runs with the original configuration}
-Arms A--D were first run with the undertrained original configuration (Table~\ref{tab:old}). The pattern is the same.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Arm & Method & Short gap (\%) & Long gap (\%)\\
-\midrule
-A & Baseline                                        & 2.51 & 32.8\\
-C & Consistency (projected, $\lambda=0.1$)          & 2.44 & 34.8\\
-B & Offset only                                     & 3.55 & 5.0\\
-D & Offset + consistency (projected, $\lambda=0.1$) & 3.37 & 4.9\\
-\bottomrule
-\end{tabular}
-\caption{Original configuration (width 64, peak lr $5\times10^{-4}$), seed 0. A separate baseline run gave $2.64\pp$ short and $34.1\pp$ on the long \emph{test} set, the only result so far on that set.}
-\label{tab:old}
-\end{table}
-
-\subsection{Solve time}
-Table~\ref{tab:time} compares the time per instance of the network plus projection with the Gurobi solve time stored with the labels. The speedup comes from batching on the GPU: one instance at a time, the two are comparable. Gurobi ran on a CPU, so this is not a same-hardware comparison.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
- & Ours, batch 1 & Ours, batch 500 & Gurobi, one at a time\\
-\midrule
-Short ($T=6$--$12$)  & 6.2\,ms & 0.04\,ms & 7.2\,ms\\
-Long ($T=13$--$20$)  & not measured & 0.09\,ms & 18.6\,ms\\
-\bottomrule
-\end{tabular}
-\caption{Mean time per instance, final configuration.}
-\label{tab:time}
-\end{table}
-
-\section{Limitations and next step}
-\begin{itemize}
-  \item All results use one problem template. Most arms have one or two seeds; E, F, and H have one.
-  \item Long-horizon results are on the validation set. The final method still needs one evaluation on the long test set.
-  \item Horizons beyond $T=20$ have not been tested, and an offset of 16 covers stage indices only up to 28.
-  \item Proposed next step: apply consistency to long \emph{unlabeled} horizons ($T=30$--$50$), by making the long prediction agree with predictions on overlapping windows of familiar length. Baselines would be a larger offset, and direct training on long horizons.
-\end{itemize}
+%\smallskip\noindent
+%A likely reason that consistency adds so little, not yet tested, is that a chunk is never longer than the horizons %already in the training set, so it carries little information about longer problems.
 
 \end{document}

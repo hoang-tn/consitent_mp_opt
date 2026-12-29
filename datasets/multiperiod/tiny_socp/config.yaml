@@ -1,0 +1,64 @@
+problem:
+  family: multiperiod
+  variant: tiny_socp
+  T:
+  - 6
+  - 12
+  stage:
+    n_free: 1
+    n_nonneg: 5
+    soc_dims:
+    - 3
+  rows:
+    m_loc: 2
+    m_cpl: 2
+    m_eq: 2
+    m_glob: 1
+  bounds:
+    l: -5.0
+    u: 5.0
+  slack:
+    low: 0.0
+    high: 1.0
+  a_density: 1.0
+  a_values:
+    dist: uniform
+    low: -10.0
+    high: 10.0
+  cost:
+    p_density: 0.5
+    p_cond: 20.0
+    s_strength: 0.4
+    s_density: 0.5
+    obj_scale: 1.0
+    p_values:
+      dist: uniform
+      low: -1.0
+      high: 1.0
+    q_values:
+      dist: uniform
+      low: -1.0
+      high: 1.0
+    q_spread:
+      dist: normal
+      loc: 0.0
+      scale: 0.25
+  ref:
+    tail_scale: 0.5
+    soc_margin:
+    - 0.05
+    - 1.0
+datasets_root: ${oc.env:MULTI_PERIOD_DATASETS_ROOT,datasets}
+root: ${datasets_root}/${problem.family}/${problem.variant}
+split: test
+label_train: false
+num: 500
+max_iter: 1000000
+log_every: 1000
+write_every: 256
+seed: 0
+solver: gurobi
+gurobi:
+  time_limit: 300
+  threads: 8
+  feas_tol: 0.0001
