@@ -1,0 +1,14 @@
+jax
+jaxlib
+flax
+optax
+grain
+numpy
+scipy
+h5py
+hydra-core
+omegaconf
+orbax-checkpoint
+clarabel
+gurobipy==13.0.2
+pytest
