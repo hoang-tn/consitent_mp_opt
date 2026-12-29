@@ -23,6 +23,24 @@ loss:
   coeff_prox: 0.05
   coeff_vio: 50.0
 
+# Two options for horizons longer than the training ones, both off by default.
+pos_offset:
+  # Shift the stage indices of each training instance by a random 0..max, so
+  # the network sees indices beyond the training horizon. 0 turns it off.
+  max: 0
+
+# Self-consistency (nn.chunk): solve a random tail of the horizon with the
+# earlier stages fixed at the projected solution x, and add
+# weight ||x_hat_chunk - sg(target)_tail||^2 / n to the loss. weight: 0 turns it off.
+consistency:
+  weight: 0.0
+  target: projected  # projected: the solution x. raw: the network output before projection
+  # Also project the tail's prediction and add chunk_loss_weight times the full loss
+  # (objective, prox, violations) of the tail problem. 0 turns it off.
+  chunk_loss_weight: 0.0
+  start_step: 1000   # both terms are added after this many steps
+  min_chunk: 3       # shortest tail, in stages
+
 proj:
   n_iter: 150
   sigma: 0.07 

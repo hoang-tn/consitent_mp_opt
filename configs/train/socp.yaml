@@ -12,6 +12,14 @@ name: socp
 data:
   dataset: multiperiod/tiny_socp/data_train.h5
 
+# The default lr (5e-4) and width (64) leave SOCP undertrained after 10000 steps.
+arch:
+  hid: 128
+
+optim:
+  lr: 2.0e-3
+  min_lr_frac: 0.01
+
 proj:
   n_iter: 150
   sigma: 0.1 

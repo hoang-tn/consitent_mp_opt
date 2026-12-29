@@ -7,8 +7,8 @@
 
 The horizons may differ from training, but the stage template must be the same.
 The projection and loss settings come from the checkpoint. Results go to
-``<seed dir>/testing/<dataset folder>/``, with ``_iter<N>`` appended to the
-folder when ``--n-iter`` is given.
+``<seed dir>/testing/<dataset folder>/``. ``_val`` is appended to the folder for
+a ``data_val.h5``, and ``_iter<N>`` when ``--n-iter`` is given.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from training.train import check_same_template, chunks, load_split
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--ckpt', type=Path, required=True, help='checkpoint folder (.../models/last)')
-    p.add_argument('--data', type=Path, required=True, help='labeled data_test.h5')
+    p.add_argument('--data', type=Path, required=True, help='labeled data_test.h5 or data_val.h5')
     p.add_argument('--batch-sizes', type=int, nargs='+', default=[1])
     p.add_argument('--n-iter', type=int, help='Douglas-Rachford iterations (default: as trained)')
     p.add_argument('--feas-tol', type=float, default=1e-5)
@@ -71,6 +71,8 @@ def main():
     quality_fn = make_test_quality_fn(make_loss_fn(cfg, layout), layout, args.feas_tol)
 
     folder = args.data.resolve().parent.name
+    if args.data.name == 'data_val.h5':
+        folder += '_val'
     if args.n_iter is not None:
         folder += f'_iter{args.n_iter}'
     out_dir = args.ckpt.resolve().parents[1] / 'testing' / folder

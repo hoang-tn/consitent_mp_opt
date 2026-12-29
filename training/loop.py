@@ -18,6 +18,7 @@ import optax
 from flax import nnx
 
 from nn.batch import Layout, PaddedBatch, lift
+from nn.chunk import consistency_loss, tail_batch, tail_chunk
 from nn.loss import (
     projection_loss,
     qp_obj,
@@ -92,17 +93,64 @@ def lift_and_project(project_fn, x_hat, batch, layout: Layout):
     return project_fn(lift(x_hat, batch, layout), batch)
 
 
-def make_train_step(project_fn, loss_fn, layout: Layout):
-    """Jitted step ``(graphdef, state, batch) -> (loss, aux, grad_norm, state)``."""
+CONSISTENCY_TARGETS = ('projected', 'raw')
+
+
+def make_train_step(project_fn, loss_fn, layout: Layout, consistency_weight: float = 0.0,
+                    consistency_target: str = 'projected', chunk_loss_weight: float = 0.0,
+                    chunk_table=None):
+    """Jitted step ``(graphdef, state, batch, draws) -> (loss, aux, grad_norm, state)``.
+
+    ``draws`` holds the random integers of the step, each ``(B,)`` or absent:
+    ``offset`` shifts the stage index of the full instance, ``start`` is the
+    first stage of the tail chunk, and ``chunk_offset`` shifts the chunk's
+    index. With ``consistency_weight > 0`` the network also solves the chunk,
+    with the earlier stages fixed at the projected solution, and
+    ``nn.chunk.consistency_loss`` ties its raw output on the chunk to the tail
+    of ``consistency_target``: ``'projected'`` is the projected solution, and
+    ``'raw'`` the network output before the projection. Either one is held
+    constant, and the chunk is built from the projected solution in both cases.
+
+    With ``chunk_loss_weight > 0`` the chunk's output is projected onto the
+    chunk's own feasible set, and ``loss_fn`` on the chunk (objective, prox, and
+    violations) is added. This needs ``chunk_table = nn.chunk.horizon_table(...)``.
+    """
+    weight = float(consistency_weight)
+    chunk_weight = float(chunk_loss_weight)
+    if chunk_weight > 0.0 and chunk_table is None:
+        raise ValueError('chunk_loss_weight > 0 needs chunk_table')
+    if consistency_target not in CONSISTENCY_TARGETS:
+        raise ValueError(
+            f'consistency.target must be one of {CONSISTENCY_TARGETS}, got {consistency_target!r}'
+        )
 
     @jax.jit
-    def train_step(graphdef, state, batch):
+    def train_step(graphdef, state, batch, draws):
         model, optimizer = nnx.merge(graphdef, state)
 
         def wrapped(mdl):
-            x_hat = predict(mdl, batch, layout)
+            x_hat = predict(mdl, batch, layout, draws.get('offset'))
             z_proj = lift_and_project(project_fn, x_hat, batch, layout)
-            return loss_fn(z_proj, x_hat, batch)
+            loss, aux = loss_fn(z_proj, x_hat, batch)
+            if weight > 0.0 or chunk_weight > 0.0:
+                start = draws['start']
+                x_full = jax.lax.stop_gradient(z_proj[:, :x_hat.shape[1]])
+                chunk = tail_chunk(batch, layout, x_full, start)
+                x_chunk = mdl(*chunk, np.asarray(layout.lb), np.asarray(layout.ub),
+                              draws.get('chunk_offset'))
+                target = x_hat if consistency_target == 'raw' else x_full
+                cons = consistency_loss(x_chunk, target.reshape(x_chunk.shape), start,
+                                        chunk.stage_mask)
+                loss = loss + weight * cons.astype(loss.dtype)
+                aux = {**aux, 'consistency': cons}
+                if chunk_weight > 0.0:
+                    sub = tail_batch(batch, layout, x_full, start, chunk_table)
+                    x_sub = x_chunk.reshape(x_hat.shape)
+                    z_sub = lift_and_project(project_fn, x_sub, sub, layout)
+                    sub_loss, sub_aux = loss_fn(z_sub, x_sub, sub)
+                    loss = loss + chunk_weight * sub_loss
+                    aux = {**aux, 'chunk_obj': sub_aux['obj'], 'chunk_viol': sub_aux['viol_l1']}
+            return loss, aux
 
         (loss, aux), grads = nnx.value_and_grad(wrapped, has_aux=True)(model)
         grad_norm = optax.tree.norm(grads)

@@ -61,6 +61,7 @@ class StageTransformer(nnx.Module):
     ``(B, t_max, n_s)`` inside ``[lb, ub]``, zero on padded stages. ``lb`` and
     ``ub`` are the stage box (length ``n_s``, finite). The input statistics
     start as mean 0 and std 1 (no change) until ``fit_input_stats`` sets them.
+    ``offset`` ``(B,)`` shifts the stage index of each instance.
     """
 
     def __init__(self, *, stage_dim, global_dim, n_s, hid, num_heads, num_layers, rngs):
@@ -76,17 +77,23 @@ class StageTransformer(nnx.Module):
         self.norm = nnx.LayerNorm(hid, rngs=rngs, param_dtype=dtype)
         self.head = MLP([hid, hid, self.n_s], rngs=rngs)
 
-    def _positional(self, t_max, dim, dtype):
-        """Fixed sinusoid of the stage index. Nothing is learned."""
+    def _positional(self, t_max, dim, dtype, offset=None):
+        """Fixed sinusoid of the stage index. Nothing is learned.
+
+        ``(t_max, dim)``, or ``(B, t_max, dim)`` when ``offset`` ``(B,)`` shifts
+        the index of each instance.
+        """
         t = jnp.arange(t_max, dtype=jnp.float64)[:, None]
+        if offset is not None:
+            t = t + jnp.asarray(offset, dtype=jnp.float64)[:, None, None]
         k = jnp.arange(dim // 2, dtype=jnp.float64)
         angles = t * jnp.power(10000.0, -2.0 * k / dim)
-        pe = jnp.zeros((t_max, dim), dtype=jnp.float64)
-        pe = pe.at[:, 0::2].set(jnp.sin(angles))
-        pe = pe.at[:, 1::2].set(jnp.cos(angles))
+        pe = jnp.zeros(t.shape[:-1] + (dim,), dtype=jnp.float64)
+        pe = pe.at[..., 0::2].set(jnp.sin(angles))
+        pe = pe.at[..., 1::2].set(jnp.cos(angles))
         return pe.astype(dtype)
 
-    def __call__(self, stage_tok, global_tok, stage_mask, lb, ub):
+    def __call__(self, stage_tok, global_tok, stage_mask, lb, ub, offset=None):
         # The data is float64. Without this cast, promotion would run a float32
         # network (mixed_precision) in float64.
         dtype = self.stage_mean[...].dtype
@@ -96,7 +103,7 @@ class StageTransformer(nnx.Module):
         stage_tok = (stage_tok - self.stage_mean[...]) / self.stage_std[...]
         global_tok = (global_tok - self.global_mean[...]) / self.global_std[...]
         h = self.embed_stage(stage_tok)
-        h = h + self._positional(h.shape[1], h.shape[-1], h.dtype)
+        h = h + self._positional(h.shape[1], h.shape[-1], h.dtype, offset)
         h = jnp.concatenate([self.embed_global(global_tok)[:, None], h], axis=1)
         mask = jnp.concatenate([jnp.ones_like(stage_mask[:, :1]), stage_mask], axis=1)
         h = self.norm(self.transformer(h, mask))[:, 1:]
@@ -122,8 +129,11 @@ def fit_input_stats(model: StageTransformer, batches, layout: Layout) -> None:
         std.set_value(jnp.asarray(np.where(sd > 1e-8, sd, 1.0), dtype=std[...].dtype))
 
 
-def predict(model: StageTransformer, batch: PaddedBatch, layout: Layout) -> jnp.ndarray:
-    """The network on ``batch``: ``x̂`` of shape ``(B, t_max n_s)``, zero on padded stages."""
+def predict(model: StageTransformer, batch: PaddedBatch, layout: Layout, offset=None) -> jnp.ndarray:
+    """The network on ``batch``: ``x̂`` of shape ``(B, t_max n_s)``, zero on padded stages.
+
+    ``offset`` ``(B,)`` shifts the stage index of each instance (training only).
+    """
     x_hat = model(stage_tokens(batch, layout), global_token(batch, layout),
-                  batch.stage_mask, np.asarray(layout.lb), np.asarray(layout.ub))
+                  batch.stage_mask, np.asarray(layout.lb), np.asarray(layout.ub), offset)
     return x_hat.reshape(x_hat.shape[0], -1)

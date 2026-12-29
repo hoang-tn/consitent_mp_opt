@@ -19,6 +19,13 @@ During training, ``val.every`` steps also score a fixed prefix of the labeled
 sibling ``data_val.h5``. The relative gap and feasible fraction are appended
 to ``validation/metrics.jsonl``. Timing stays at the end. ``val.every: 0``, or
 a missing val file, skips the check.
+
+Two options, both off by default, aim at horizons longer than the training ones:
+``pos_offset.max`` shifts the stage indices of each instance at random, and
+``consistency.weight`` adds a loss that ties the solution of a random tail of
+the horizon to the tail of the full solution (``nn.chunk``), either projected
+or raw (``consistency.target``). ``consistency.chunk_loss_weight`` also trains on
+that tail as a problem of its own, with the same loss as the full horizon.
 """
 from __future__ import annotations
 
@@ -39,6 +46,7 @@ from datagen.h5io import data_test_path, data_val_path, load_instances
 from datagen.problems import TEMPLATE_KEYS
 from nn.batch import MPData
 from nn.checkpoint import save_model
+from nn.chunk import horizon_table
 from nn.stage import StageTransformer, fit_input_stats
 from training.config import (
     CONFIG_DIR,
@@ -169,6 +177,50 @@ def minibatches(data: MPData, batch_size: int, rng):
         yield data.batch(order[start:start + batch_size])
 
 
+class HorizonDraws:
+    """Random stage offsets and chunk starts of each training step.
+
+    They have their own stream, so the minibatches do not depend on these options.
+    """
+
+    def __init__(self, cfg):
+        pos, cons = cfg.get('pos_offset') or {}, cfg.get('consistency') or {}
+        self.max_offset = int(pos.get('max', 0))
+        self.weight = float(cons.get('weight', 0.0))
+        self.start_step = int(cons.get('start_step', 0))
+        self.min_chunk = int(cons.get('min_chunk', 1))
+        self.target = str(cons.get('target', 'projected'))
+        self.chunk_weight = float(cons.get('chunk_loss_weight', 0.0))
+        if min(self.max_offset, self.weight, self.chunk_weight) < 0 or self.min_chunk < 1:
+            raise ValueError(
+                'need pos_offset.max, consistency.weight, and consistency.chunk_loss_weight >= 0, '
+                f'and consistency.min_chunk >= 1, got {self.max_offset}, {self.weight}, '
+                f'{self.chunk_weight}, {self.min_chunk}'
+            )
+        self.rng = np.random.RandomState(int(cfg.data.seed) + 2)
+
+    @property
+    def uses_chunks(self) -> bool:
+        return self.weight > 0.0 or self.chunk_weight > 0.0
+
+    def consistency_on(self, step: int) -> bool:
+        return self.uses_chunks and step > self.start_step
+
+    def __call__(self, step: int, T) -> dict:
+        """Draws for a batch with horizons ``T``. Empty when both options are off."""
+        T = np.asarray(T)
+        out = {}
+        if self.max_offset:
+            out['offset'] = self.rng.randint(0, self.max_offset + 1, size=T.shape)
+        if self.consistency_on(step):
+            # Uniform on 1..T - min_chunk; 0 (no chunk) when the horizon is too short.
+            last = np.maximum(T - self.min_chunk, 0)
+            out['start'] = np.where(last > 0, self.rng.randint(0, np.maximum(last, 1)) + 1, 0)
+            if self.max_offset:
+                out['chunk_offset'] = self.rng.randint(0, self.max_offset + 1, size=T.shape)
+        return out
+
+
 def run_train(cfg: DictConfig) -> StageTransformer:
     """Train, save the checkpoint (``run.save``), run the timed test, and return the model."""
     apply_precision(cfg)
@@ -184,7 +236,18 @@ def run_train(cfg: DictConfig) -> StageTransformer:
     optimizer = make_optimizer(cfg, model, steps)
     graphdef, state = nnx.split((model, optimizer))
     state = jax.device_put(state, jax.devices()[0])
-    train_step = make_train_step(make_project_fn(cfg), make_loss_fn(cfg, layout), layout)
+    draws = HorizonDraws(cfg)
+    if draws.uses_chunks and draws.min_chunk >= data.t_max:
+        raise ValueError(
+            f'consistency.min_chunk={draws.min_chunk} leaves no chunk: '
+            f'the longest horizon is {data.t_max}'
+        )
+    table = horizon_table(template, layout, data.t_max) if draws.chunk_weight > 0.0 else None
+    base_step, consistency_step = (
+        make_train_step(make_project_fn(cfg), make_loss_fn(cfg, layout), layout, weight,
+                        draws.target, chunk_weight, table)
+        for weight, chunk_weight in ((0.0, 0.0), (draws.weight, draws.chunk_weight))
+    )
     rng = np.random.RandomState(int(cfg.data.seed) + 1)
     log_every = int(cfg.optim.log_every)
     val_nn = val_proj = val_quality = None
@@ -210,14 +273,19 @@ def run_train(cfg: DictConfig) -> StageTransformer:
     step = 0
     while step < steps:
         for batch in minibatches(data, batch_size, rng):
-            loss, aux, grad_norm, state = train_step(graphdef, state, batch)
             step += 1
+            train_step = consistency_step if draws.consistency_on(step) else base_step
+            loss, aux, grad_norm, state = train_step(graphdef, state, batch, draws(step, batch.T))
             if step % log_every == 0 or step == 1 or step == steps:
                 skipped = ' skipped' if int(aux['skipped']) else ''
+                cons = f'cons={float(aux["consistency"]):.3g}  ' if 'consistency' in aux else ''
+                if 'chunk_obj' in aux:
+                    cons += (f'chunk_obj={float(aux["chunk_obj"]):.5g}  '
+                             f'chunk_viol={float(aux["chunk_viol"]):.3g}  ')
                 print(
                     f'step {step:5d}/{steps}  loss={float(loss):.5g}  '
                     f'obj={float(aux["obj"]):.5g}  viol_l1={float(aux["viol_l1"]):.3g}  '
-                    f'prox={float(aux["prox"]):.3g}  grad={float(grad_norm):.3g}{skipped}',
+                    f'prox={float(aux["prox"]):.3g}  {cons}grad={float(grad_norm):.3g}{skipped}',
                     flush=True,
                 )
             if held is not None and _val_due(step, steps, held.every):

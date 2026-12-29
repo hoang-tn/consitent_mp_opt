@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,array,caption,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\xh}{\hat x}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\pp}{\%}
+
+\title{\vspace{-4em}Learning to Solve Multi-Period SOCPs:\\Formulation, Architecture, and Results So Far}
+\author{}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{Summary}
+We train a transformer, without labels, to solve multi-period second-order cone programs (SOCPs) with $T=6$--$12$ periods, and evaluate it on $T=13$--$20$ as well.
+\begin{itemize}
+  \item \textbf{Training horizons.} A higher learning rate and a wider network cut the optimality gap from about $2.5\pp$ to $0.45\pp$.
+  \item \textbf{Longer horizons.} The same model has a $25\pp$ gap. Shifting the stage index at random during training (\emph{position offset}) reduces it to about $0.8\pp$.
+  \item \textbf{Self-consistency.} No variant tried gives a measurable gain on top of the offset. Without the offset, the strongest setting lowers the long-horizon gap only from about $25\pp$ to $22\pp$ (one seed).
+\end{itemize}
+
+\section{Problem formulation}
+Each period $t$ has a decision $x_t\in\R^{9}$. Given an initial state $x_0$ and a horizon $T$, we solve
+\begin{equation}\label{eq:prob}
+\begin{aligned}
+\min_{x_1,\dots,x_T}\quad & \sum_{t=1}^{T}\Bigl(\tfrac12 x_t^\top Q x_t+q_t^\top x_t\Bigr)+\sum_{t=2}^{T}x_{t-1}^\top S x_t\\
+\text{s.t.}\quad
+& A x_t\le b_t && \text{(local, 2 rows)}\\
+& C x_{t-1}+D x_t\le e_t && \text{(coupling, 2 rows)}\\
+& E x_{t-1}+F x_t=f_t && \text{(dynamics, 2 rows)}\\
+& \textstyle\sum_{t=1}^{T} G x_t\le g && \text{(whole horizon, 1 row)}\\
+& x_t\in\mathcal K=\R\times\R_+^5\times\mathcal Q^3,\quad \ell\le x_t\le u, && t=1,\dots,T,
+\end{aligned}
+\end{equation}
+where $\mathcal Q^3=\{(r,v)\in\R\times\R^2:\|v\|_2\le r\}$. The box is $[-5,5]$, with lower bound $0$ on the nonnegative coordinates and on the cone head $r$.
+
+\subsection*{How parameters are sampled}
+\textbf{Shared by all instances} (one \emph{template}, drawn once from the data seed):
+\begin{itemize}
+  \item $A,C,D,E,F,G$: dense, entries i.i.d.\ $\U[-10,10]$; $E$ and $F$ are redrawn until $F$ has full row rank.
+  \item $Q$: a random symmetric matrix with entries $\U[-1,1]$ and half of the off-diagonal pairs nonzero, shifted and scaled so that $\lambda_{\max}(Q)=1$ and $\operatorname{cond}(Q)=20$.
+  \item $S$: 40 of 81 entries nonzero, drawn from $\U[-1,1]$, then scaled to $\|S\|_2=0.4\,\lambda_{\min}(Q)/2=0.01$. This keeps \eqref{eq:prob} convex for every $T$.
+  \item $\bar q$: entries i.i.d.\ $\U[-1,1]$.
+\end{itemize}
+\pagebreak[2]\noindent\textbf{Drawn for each instance:}
+\begin{itemize}
+  \item Horizon: $T$ uniform on $\{6,\dots,12\}$, or on $\{13,\dots,20\}$ for the long sets.
+  \item Cost: $q_t=\bar q+\delta_t$ with $\delta_t\sim\N(0,0.25^2 I)$.
+  \item Reference points $\bar x_0,\dots,\bar x_T\in\mathcal K$: free coordinate $\U[-2.5,2.5]$; nonnegative coordinates $\U[0,2.5]$; cone tail $v\sim\U[-0.5,0.5]^2$; cone head $r=\|v\|_2+\U[0.05,1]$. The initial state is $x_0=\bar x_0$.
+  \item Right-hand sides, with every entry of the slacks $\sigma$ drawn from $\U[0,1]$:
+  \begin{align*}
+    b_t&=A\bar x_t+\sigma^b_t, & e_t&=C\bar x_{t-1}+D\bar x_t+\sigma^e_t,\\
+    f_t&=E\bar x_{t-1}+F\bar x_t, & g&=\textstyle\sum_t G\bar x_t+\sigma^g.
+  \end{align*}
+\end{itemize}
+The reference point satisfies all constraints, so every instance is feasible. It is generally not optimal, and training never uses it.
+
+\paragraph{Datasets.} Short horizons ($T=6$--$12$): 50{,}000 unlabeled training, 500 validation, and 500 test instances. Long horizons ($T=13$--$20$): 500 validation and 500 test instances. All sets share one template. Validation and test sets carry Gurobi solutions, which are used only for evaluation.
+
+\section{Architecture}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2mm]},
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=11mm,inner sep=4pt},
+  net/.style={box,fill=blue!8}, opt/.style={box,fill=orange!15}, dat/.style={box,fill=gray!10}]
+\node[dat] (stage) {stage tokens, $t=1..T$\\$[\,b_t,\,e_t,\,f_t,\,q_t\,]$};
+\node[dat,above=5mm of stage] (glob) {global token\\$[\,g,\;1/T\,]$};
+\node[net,right=7mm of stage] (es) {MLP\\+ position};
+\node[net] (eg) at (es |- glob) {MLP};
+\node[net,minimum height=28mm,anchor=west] (tr) at ($(es.east)!0.5!(es.east |- eg)+(7mm,0)$) {transformer\\encoder\\(4 layers)};
+\node[net,right=6mm of tr] (head) {MLP head\\+ sigmoid};
+\node[opt,right=9mm of head] (dr) {DR projection\\(150 steps)};
+\node[dat,right=6mm of dr] (out) {$x$};
+\draw[->] (glob)--(eg);
+\draw[->] (stage)--(es);
+\draw[->] (eg.east)--(eg.east -| tr.west);
+\draw[->] (es.east)--(es.east -| tr.west);
+\draw[->] (tr)--(head);
+\draw[->] (head)--node[above]{$\xh$}(dr);
+\draw[->] (dr)--(out);
+\end{tikzpicture}
+\caption{The network (blue) maps one token per period plus one global token to a prediction $\xh$ inside the box. The projection (orange) maps $\xh$ to a feasible $x$, up to a small convergence error.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Tokens.} A stage token holds the right-hand sides and cost of its period (15 numbers); the global token holds $g$ and $1/T$. The initial state enters through the first period, as $e_1-Cx_0$ and $f_1-Ex_0$. Right-hand sides are divided by the norm of their constraint row, and all features are standardized with training-set statistics. The matrices are the same for all instances and are not network inputs.
+
+\paragraph{Network.} Two-layer MLPs embed the two token types, and a fixed sinusoidal encoding marks the stage index. A pre-LayerNorm transformer encoder follows (4 layers, 4 heads, width 128, feed-forward width 512, GELU) with bidirectional attention. A shared head outputs $\xh_t=\ell+(u-\ell)\odot\operatorname{sigmoid}(\cdot)$ for each period. The model has 846{,}473 parameters, regardless of $T$.
+
+\paragraph{Projection.} Inequalities get slack variables, so the feasible set becomes $\{z: Mz=h\}\cap\mathcal C$ with $z=(x,s)$ and $\mathcal C$ a product of cones and boxes. Let $y$ be $\xh$ with its slacks. Starting from $w=0$, Douglas--Rachford (DR) computes the projection of $y$ by repeating
+\[
+z=\Pi_{\mathrm{aff}}(w),\qquad
+w\leftarrow w+\omega\Bigl(\Pi_{\mathcal C}\Bigl(\tfrac{2z-w+2\sigma y}{1+2\sigma}\Bigr)-z\Bigr),\qquad \sigma=0.1,\ \omega=1.9,
+\]
+and returns $\Pi_{\mathrm{aff}}(w)$, where $\Pi_{\mathrm{aff}}$ projects onto $\{z:Mz=h\}$. Equalities therefore hold to machine precision; the other constraints hold up to DR convergence. Gradients come from implicit differentiation of the fixed point. The network runs in float32 and the projection in float64.
+
+\paragraph{Self-supervised loss.} With $f$ the objective of \eqref{eq:prob}, $n=9T$, and $\sg$ the stop-gradient,
+\begin{equation}\label{eq:loss}
+\mathcal L_{\text{full}}=f(x)+0.05\,\tfrac1n\|\xh-\sg(x)\|_2^2+50\,\|\mathrm{viol}(x)\|_1 .
+\end{equation}
+
+\subsection*{Options for longer horizons}
+\textbf{Position offset.} In training, each instance's stage indices are shifted by a random integer in $\{0,\dots,16\}$. The network then sees indices up to 28, which covers $T=20$. No shift is used at test time.
+
+\smallskip\noindent
+\textbf{Self-consistency on tail chunks.} Draw $s$ uniformly from $\{1,\dots,T-3\}$ and fix periods $1..s$ at the projected solution $\sg(x)$. Periods $s{+}1..T$ then form a smaller problem of the same type (3 to 11 periods). If the fixed part is optimal, the solution of this chunk is the tail of the full optimum. The network also solves the chunk, giving $\xh^{\text{ch}}$, and the loss becomes
+\begin{equation}\label{eq:cons}
+\mathcal L=\mathcal L_{\text{full}}+\lambda\,\tfrac{1}{9(T-s)}\bigl\|\xh^{\text{ch}}-\sg(\text{target}_{s+1:T})\bigr\|_2^2+\mu\,\mathcal L_{\text{chunk}} .
+\end{equation}
+The target is either the \emph{projected} solution $x$ or the \emph{raw} prediction $\xh$. $\mathcal L_{\text{chunk}}$ is \eqref{eq:loss} applied to the chunk after its own projection. Both extra terms start after step 1{,}000.
+
+\section{Experiments}
+\paragraph{Setting.} Unless stated otherwise: AdamW, 10{,}000 steps, batch size 64, 100 warm-up steps then cosine decay, weight decay $5\times10^{-4}$, gradient clipping at 1. The training seed controls initialization, batches, and random draws; the data and template are fixed.
+
+\paragraph{Metrics.} The \emph{gap} is the mean over 500 instances of $(f(x)-f^\star)/\max(|f^\star|,1)$, with $f^\star$ from Gurobi. An instance is \emph{feasible} if its largest violation is at most $10^{-4}$. \textbf{Short} is the $T=6$--$12$ test set. \textbf{Long} is the $T=13$--$20$ \emph{validation} set, except where noted. In every run, all short instances and at least $99.6\pp$ of long instances are feasible, so the tables report only gaps.
+
+\subsection{Fixing the gap on training horizons}
+The original configuration had a gap of about $2.5\pp$ on short horizons. Table~\ref{tab:sweep} shows that it was undertrained.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Run & Width & Peak lr & Final/peak lr & Steps & Short gap (\%) & Worst instance (\%)\\
+\midrule
+Original (two runs)     & 64  & $5\!\times\!10^{-4}$ & 0.5  & 10k & 2.64 / 2.51 & 23.3 / 23.1\\
+Longer training         & 64  & $5\!\times\!10^{-4}$ & 0.5  & 30k & 0.80 & 7.3\\
+More decay only         & 64  & $5\!\times\!10^{-4}$ & 0.01 & 10k & 5.10 & 57.3\\
+Higher lr               & 64  & $2\!\times\!10^{-3}$ & 0.01 & 10k & 0.96 & 14.9\\
+Higher lr, longer       & 64  & $2\!\times\!10^{-3}$ & 0.01 & 30k & 0.25 & 4.2\\
+\textbf{Final configuration} & 128 & $2\!\times\!10^{-3}$ & 0.01 & 10k & \textbf{0.45} & 5.4\\
+Wider                   & 256 & $1\!\times\!10^{-3}$ & 0.01 & 10k & 0.51 & 8.0\\
+Final, longer           & 128 & $2\!\times\!10^{-3}$ & 0.01 & 30k & \textbf{0.16} & 2.7\\
+\bottomrule
+\end{tabular}
+\caption{Training settings, seed 0, no offset and no consistency.}
+\label{tab:sweep}
+\end{table}
+
+\begin{itemize}
+  \item The final configuration is stable across seeds: $0.45$, $0.46$, and $0.50\pp$ for seeds 0, 1, and 2.
+  \item Part of the original gap came from the metric: the $21\pp$ of instances with $|f^\star|<1$ contributed $47\pp$ of the total gap.
+  \item Longer training does not fix long horizons: the 30k-step final run has a $33.4\pp$ long gap, against about $25\pp$ at 10k steps.
+\end{itemize}
+
+\subsection{Generalizing to longer horizons}
+Table~\ref{tab:main} compares the options, all with the final configuration.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llcccrrrr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{Short gap (\%)} & \multicolumn{2}{c}{Long gap (\%)}\\
+\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Arm & Method & Target & $\lambda$ & $\mu$ & seed 0 & seed 1 & seed 0 & seed 1\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Without position offset}}\\
+A & Baseline             & --        & 0   & 0 & 0.44 & 0.46 & 25.4 & 25.3\\
+C & Consistency          & projected & 0.1 & 0 & 0.46 & 0.47 & 25.8 & 25.8\\
+E & Consistency          & raw       & 0.1 & 0 & 0.49 &      & 25.5 & \\
+  &                      & raw       & 1   & 0 & 0.44 &      & 24.1 & \\
+  &                      & raw       & 10  & 0 & 0.49 &      & 22.1 & \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{With position offset (0 to 16)}}\\
+B & Offset only          & --        & 0   & 0 & 0.59 & 0.57 & 0.84 & 0.75\\
+D & Consistency          & projected & 0.1 & 0 & 0.50 & 0.55 & 0.73 & 0.75\\
+F & Consistency          & raw       & 0.1 & 0 & 0.57 &      & 0.79 & \\
+  &                      & raw       & 1   & 0 & 0.53 &      & 0.74 & \\
+  &                      & raw       & 10  & 0 & 0.57 &      & 0.91 & \\
+H & Consistency + chunk objective & raw & 1 & 1 & 0.51 &    & 1.18 & \\
+\bottomrule
+\end{tabular}
+\caption{Position offset and self-consistency; $\lambda$ and $\mu$ are the weights in \eqref{eq:cons}. Blank: seed not run.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Noise.} GPU training is not deterministic, so repeating a run with the same seed changes the result. A second run of B with seed 0 gave $0.51\pp$ short and $0.68\pp$ long, against $0.59\pp$ and $0.84\pp$ in the table. Two more baseline runs (seeds 1 and 2) gave $26.1\pp$ and $25.7\pp$ long. We therefore do not interpret long-gap differences below about $0.2$ points with the offset, or about $1$ point without it.
+
+\paragraph{Findings.}
+\begin{itemize}
+  \item \textbf{The offset accounts for nearly all of the improvement}: from about $25\pp$ to $0.8\pp$ on long horizons, at a cost of roughly $0.1$ points on short ones.
+  \item \textbf{Consistency on top of the offset (D, F) is within noise of B.}
+  \item \textbf{Consistency without the offset helps slightly with the raw target (E)}, and more as $\lambda$ grows. Even at $\lambda=10$ the gap stays far above that of the offset alone.
+  \item \textbf{The chunk objective (H) does not help.} Its long gap is higher than for B and F, with a worst instance of $46\pp$, but this is one seed. The job also took about $40\pp$ longer than F (7.5 against 5.4 minutes) because of the second projection.
+\end{itemize}
+
+\smallskip\noindent
+A likely reason that consistency adds so little, not yet tested, is that a chunk is never longer than the horizons already in the training set, so it carries little information about longer problems.
+
+\subsection{Earlier runs with the original configuration}
+Arms A--D were first run with the undertrained original configuration (Table~\ref{tab:old}). The pattern is the same.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Arm & Method & Short gap (\%) & Long gap (\%)\\
+\midrule
+A & Baseline                                        & 2.51 & 32.8\\
+C & Consistency (projected, $\lambda=0.1$)          & 2.44 & 34.8\\
+B & Offset only                                     & 3.55 & 5.0\\
+D & Offset + consistency (projected, $\lambda=0.1$) & 3.37 & 4.9\\
+\bottomrule
+\end{tabular}
+\caption{Original configuration (width 64, peak lr $5\times10^{-4}$), seed 0. A separate baseline run gave $2.64\pp$ short and $34.1\pp$ on the long \emph{test} set, the only result so far on that set.}
+\label{tab:old}
+\end{table}
+
+\subsection{Solve time}
+Table~\ref{tab:time} compares the time per instance of the network plus projection with the Gurobi solve time stored with the labels. The speedup comes from batching on the GPU: one instance at a time, the two are comparable. Gurobi ran on a CPU, so this is not a same-hardware comparison.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Ours, batch 1 & Ours, batch 500 & Gurobi, one at a time\\
+\midrule
+Short ($T=6$--$12$)  & 6.2\,ms & 0.04\,ms & 7.2\,ms\\
+Long ($T=13$--$20$)  & not measured & 0.09\,ms & 18.6\,ms\\
+\bottomrule
+\end{tabular}
+\caption{Mean time per instance, final configuration.}
+\label{tab:time}
+\end{table}
+
+\section{Limitations and next step}
+\begin{itemize}
+  \item All results use one problem template. Most arms have one or two seeds; E, F, and H have one.
+  \item Long-horizon results are on the validation set. The final method still needs one evaluation on the long test set.
+  \item Horizons beyond $T=20$ have not been tested, and an offset of 16 covers stage indices only up to 28.
+  \item Proposed next step: apply consistency to long \emph{unlabeled} horizons ($T=30$--$50$), by making the long prediction agree with predictions on overlapping windows of familiar length. Baselines would be a larger offset, and direct training on long horizons.
+\end{itemize}
+
+\end{document}

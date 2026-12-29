@@ -105,6 +105,8 @@ def checkpoint_sidecar(cfg, layout) -> dict:
         'proj': OmegaConf.to_container(cfg.proj, resolve=True),
         'data': OmegaConf.to_container(cfg.data, resolve=True),
         'optim': OmegaConf.to_container(cfg.optim, resolve=True),
+        **{key: OmegaConf.to_container(cfg[key], resolve=True)
+           for key in ('pos_offset', 'consistency') if cfg.get(key) is not None},
         'val': OmegaConf.to_container(cfg.val, resolve=True) if cfg.get('val') is not None else None,
         'method': METHOD,
         'mixed_precision': bool(cfg.get('mixed_precision', False)),
