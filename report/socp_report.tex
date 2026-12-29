@@ -173,6 +173,7 @@ C & Consistency          & projected & 0.1 & 0 & 0.46 & 0.47 & 25.8 & 25.8\\
 E & Consistency          & raw       & 0.1 & 0 & 0.49 &      & 25.5 & \\
   &                      & raw       & 1   & 0 & 0.44 &      & 24.1 & \\
   &                      & raw       & 10  & 0 & 0.49 &      & 22.1 & \\
+I & Consistency + chunk objective & raw & 1 & 1 & 0.47 &    & 24.5 & \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{With position offset (0 to 16)}}\\
 B & Offset only          & --        & 0   & 0 & 0.59 & 0.57 & 0.84 & 0.75\\
@@ -194,7 +195,7 @@ H & Consistency + chunk objective & raw & 1 & 1 & 0.51 &    & 1.18 & \\
   \item \textbf{The offset accounts for nearly all of the improvement}: from about $25\pp$ to $0.8\pp$ on long horizons, at a cost of roughly $0.1$ points on short ones.
   \item \textbf{Consistency on top of the offset (D, F) is within noise of B.}
   \item \textbf{Consistency without the offset helps slightly with the raw target (E)}, and more as $\lambda$ grows. Even at $\lambda=10$ the gap stays far above that of the offset alone.
-  \item \textbf{The chunk objective (H) does not help.} Its long gap is higher than for B and F, with a worst instance of $46\pp$, but this is one seed. The job also took about $40\pp$ longer than F (7.5 against 5.4 minutes) because of the second projection.
+  \item \textbf{The chunk objective does not help, with or without the offset (H, I).} With the offset, the long gap of H is higher than for B and F, with a worst instance of $46\pp$. Without it, I is within noise of E at the same $\lambda$ ($24.5\pp$ against $24.1\pp$). Both are single-seed results. The second projection also makes these jobs about $40\pp$ longer (7.5 against 5.4 minutes).
 \end{itemize}
 
 %\smallskip\noindent
